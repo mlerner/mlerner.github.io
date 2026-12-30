@@ -193,9 +193,15 @@ title: "Stats"
           {% endfor %}
         </tbody>
       </table>
+      <p class="stats-note" style="width: 100%">
+        Estimates, in steps of 10: Cloudflare keeps about one request in ten
+        and multiplies back up, so a post shown at 150 was seen about 15 times.
+        Posts within 40 or so of each other are effectively tied.
+      </p>
     </div>
   </section>
 
+  {% unless cf.all_time.same_as_recent %}
   <section>
     <h2>Most read writing, all time</h2>
     <div class="stats-block">
@@ -215,6 +221,7 @@ title: "Stats"
       </p>
     </div>
   </section>
+  {% endunless %}
 
   <section>
     <h2 id="referrers">Where readers come from, last {{ cf.detail.days }} days</h2>

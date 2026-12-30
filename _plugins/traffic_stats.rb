@@ -51,6 +51,10 @@ module Jekyll
       all_time['top'] = (all_time['paths'] || {}).sort_by { |path, views| [-views, path] }.first(15).map do |path, views|
         { 'path' => path, 'views' => views, 'title' => titles[path] || title_from(path), 'exists' => titles.key?(path) }
       end
+      # Until the running totals cover more days than the recent window, the
+      # two lists are the same list.
+      pairs = ->(rows) { rows.map { |row| [row['path'], row['views']] } }
+      all_time['same_as_recent'] = pairs.call(all_time['top']) == pairs.call(traffic['writing'] || [])
     end
 
     private
