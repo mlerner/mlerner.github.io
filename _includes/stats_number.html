@@ -1,0 +1,1 @@
+{%- assign s = include.n | append: "" -%}{%- assign len = s.size -%}{%- if len > 6 -%}{%- assign a = len | minus: 6 -%}{%- assign b = len | minus: 3 -%}{{ s | slice: 0, a }},{{ s | slice: a, 3 }},{{ s | slice: b, 3 }}{%- elsif len > 3 -%}{%- assign a = len | minus: 3 -%}{{ s | slice: 0, a }},{{ s | slice: a, 3 }}{%- else -%}{{ s }}{%- endif -%}

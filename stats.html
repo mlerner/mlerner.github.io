@@ -1,0 +1,539 @@
+---
+layout: default
+title: "Stats"
+---
+{% assign stats = site.data.stats %}
+<style>
+  .stats { --stat-ink: #a00000; --stat-muted: #6b6b63; --stat-rule: #dcdccf; }
+  .stats-block { width: 55%; }
+  .stats-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1.4rem 1.6rem;
+    margin: 1.4rem 0 0.6rem;
+  }
+  .stats-tile .value { font-size: 2.4rem; line-height: 1.1; }
+  .stats-tile .label { font-size: 1.05rem; color: var(--stat-muted); }
+  .stats-note { font-size: 1.1rem; color: var(--stat-muted); }
+
+  .stats-bars { margin: 1rem 0; font-size: 1.15rem; }
+  .stats-bars .row {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 3px 0;
+  }
+  .stats-bars .name { color: var(--stat-muted); text-align: right; }
+  .stats-bars .track { display: flex; align-items: center; gap: 0.5rem; padding-right: 4.5rem; }
+  .stats-bars .bar {
+    flex: 0 0 auto;
+    height: 0.9rem;
+    min-width: 2px;
+    background: var(--stat-ink);
+    border-radius: 0 4px 4px 0;
+  }
+  .stats-bars .row:hover .bar { background: #6e0000; }
+  .stats-bars .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .stats-calendar { border-collapse: separate; border-spacing: 2px; font-size: 1rem; margin: 1rem 0; width: 100%; table-layout: fixed; }
+  .stats-calendar th { font-weight: 400; color: var(--stat-muted); text-align: center; padding: 0 0 2px; }
+  .stats-calendar th[scope="row"] { text-align: right; padding-right: 0.5rem; width: 3.2rem; }
+  .stats-calendar td { text-align: center; height: 2rem; border-radius: 3px; font-variant-numeric: tabular-nums; }
+  .stats-calendar .l0 { background: #f1f1e6; color: transparent; }
+  .stats-calendar .l1 { background: #f0cfc4; color: #111; }
+  .stats-calendar .l2 { background: #dc9c8c; color: #111; }
+  .stats-calendar .l3 { background: #c0564a; color: #fff; }
+  .stats-calendar .l4 { background: #a00000; color: #fff; }
+
+  .stats-longest { font-size: 1.2rem; border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  .stats-longest td { padding: 0.35rem 0; border-top: 1px solid var(--stat-rule); vertical-align: top; }
+  .stats-longest td.n { text-align: right; padding-left: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stats-longest .when { color: var(--stat-muted); font-size: 1rem; }
+
+  .stats-bars.wide-names .row { grid-template-columns: 5.2rem 1fr; }
+  .stats-bars.country-names .row { grid-template-columns: 8.5rem 1fr; }
+
+  @media (max-width: 760px) {
+    .stats-block { width: 100%; }
+    .stats-calendar { font-size: 0.8rem; }
+    .stats-calendar th[scope="row"] { width: 2.6rem; }
+  }
+  .stats-nav { width: 55%; display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; font-size: 1.05rem;
+    font-variant: small-caps; letter-spacing: 0.06em; border-top: 1px solid var(--stat-rule);
+    border-bottom: 1px solid var(--stat-rule); padding: 0.6rem 0; margin-top: 1.6rem; }
+  .stats-nav a { background: none; text-shadow: none; color: var(--stat-muted); text-decoration: none; }
+  .stats-nav a:hover { color: #111; }
+
+  .stats-table { font-size: 1.2rem; border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  .stats-table th { font-weight: 400; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.06em;
+    color: var(--stat-muted); text-align: right; padding: 0.3rem 0 0.3rem 1rem; white-space: nowrap; }
+  .stats-table th:first-child { text-align: left; padding-left: 0; }
+  .stats-table td { padding: 0.35rem 0; border-top: 1px solid var(--stat-rule); vertical-align: top; }
+  .stats-table td.n { text-align: right; padding-left: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stats-table .tag { color: var(--stat-muted); font-size: 0.95rem; margin-left: 0.4rem; white-space: nowrap; }
+  .stats-table .path { word-break: break-word; }
+
+  .stats-figure { width: 80%; max-width: 900px; margin: 2rem 0 0; position: relative; }
+  .stats-figure .caption { font-size: 1.15rem; margin: 0 0 0.2rem; width: 100%; }
+  .stats-figure .caption .key { display: inline-block; width: 1rem; height: 2px; vertical-align: middle; margin-right: 0.4rem; }
+  .stats-figure .caption .what { color: var(--stat-muted); }
+  .stats-chart { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  .stats-chart text { font-size: 11px; fill: var(--stat-muted); font-family: inherit; }
+  .stats-chart .grid { stroke: var(--stat-rule); stroke-width: 1; }
+  .stats-chart .hair { stroke: #111; stroke-width: 1; stroke-opacity: 0.35; }
+  .stats-tip { position: absolute; pointer-events: none; background: #fffff8; border: 1px solid var(--stat-rule);
+    border-radius: 3px; padding: 0.25rem 0.5rem; font-size: 1rem; line-height: 1.3; white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); transform: translate(-50%, -100%); display: none; }
+  .stats-tip strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stats-tip span { color: var(--stat-muted); }
+  .stats-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+  .stats-method li { margin-bottom: 0.5rem; }
+
+  @media (max-width: 760px) {
+    .stats-nav, .stats-figure { width: 100%; }
+    .stats-split { grid-template-columns: 1fr; }
+    .stats-table { font-size: 1.05rem; }
+    .stats-chart text { font-size: 20px; }
+    .stats-chart text[text-anchor="middle"]:nth-of-type(even) { display: none; }
+  }
+</style>
+
+<article class="stats">
+  <section>
+    <header>
+      <a href="/"><h3>micahlerner.com</h3></a>
+    </header>
+  </section>
+  <h1>Stats</h1>
+
+  {% assign cf = site.data.cloudflare %}
+  {% if cf.charts %}
+  <section>
+    <p>
+      Who visits this site, counted by Cloudflare, which sits in front of it.
+      Covers {{ cf.from | date: '%b %-d, %Y' }} to {{ cf.to | date: '%b %-d, %Y' }} (UTC),
+      last updated {{ cf.updated | date: '%b %-d, %Y' }}. Cloudflare samples its
+      detailed logs, so small numbers are rounded.
+      See <a href="#method">how it's counted</a>.
+    </p>
+    <nav class="stats-nav">
+      <a href="#visitors">Visitors</a>
+      <a href="#writing">Writing</a>
+      <a href="#referrers">Referrers</a>
+      <a href="#ai">AI</a>
+      <a href="#feeds">Feeds</a>
+      <a href="#pages">Pages</a>
+      <a href="#bots">Bots</a>
+      <a href="#countries">Countries</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#writing-stats">Words</a>
+      <a href="#method">Method</a>
+    </nav>
+  </section>
+
+  <section>
+    <h2 id="visitors">Visitors</h2>
+    {% if cf.bots_per_human %}
+    <p>Bot page views outnumber human ones about <strong>{{ cf.bots_per_human }} to 1</strong>.</p>
+    {% endif %}
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th></th><th>{{ cf.to | date: '%b %-d' }}</th><th>7-day avg.</th><th>30-day avg.</th></tr></thead>
+        <tbody>
+          {% for row in cf.summary %}
+          <tr><td>{{ row.name }}</td><td class="n">{% include stats_number.html n=row.last %}</td><td class="n">{% include stats_number.html n=row.week %}</td><td class="n">{% include stats_number.html n=row.month %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="stats-note" style="width: 100%">
+        Page views a day, except feed readers, which are fetches of the feed.
+        Suspicious browsers say they're a browser but connect the way scripts
+        do; most are scrapers, so they count as bots in the ratio. Each chart
+        below has its own scale.
+      </p>
+    </div>
+
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #6b6b63"></span>Page views <span class="what">· by all visitors, a day</span></p>
+      {{ cf.charts.page_views }}
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #6b6b63"></span>Visitors <span class="what">· unique addresses a day, people and bots alike</span></p>
+      {{ cf.charts.visitors }}
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #257de0"></span>Humans <span class="what">· page views a day</span></p>
+      {{ cf.charts.humans }}
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #f47230"></span>Feed readers <span class="what">· fetches of the feed a day</span></p>
+      {{ cf.charts.feeds }}
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #00b894"></span>Bots, including suspicious browsers <span class="what">· page views a day</span></p>
+      {{ cf.charts.bots }}
+    </div>
+    <div class="stats-block">
+      <p class="stats-note" style="width: 100%">
+        Cloudflare keeps a year of daily totals but only about a month of the
+        detail needed to tell humans from bots, so the last three charts start
+        on {{ cf.kinds.first.date | date: '%B %-d, %Y' }} and grow from there.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="writing">Most read writing, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th></th><th>Views</th></tr></thead>
+        <tbody>
+          {% for p in cf.writing %}
+          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Most read writing, all time</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th></th><th>Views</th></tr></thead>
+        <tbody>
+          {% for p in cf.all_time.top %}
+          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="stats-note" style="width: 100%">
+        "All time" starts on {{ cf.all_time.since | date: '%B %-d, %Y' }}, the
+        earliest day Cloudflare still had per-page data for when this page was
+        made. This site is older than that, so older writing's best days
+        aren't counted.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="referrers">Where readers come from, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th>Site</th><th>Views</th></tr></thead>
+        <tbody>
+          {% for r in cf.referrers %}
+          <tr><td class="path">{{ r.name }}</td><td class="n">{% include stats_number.html n=r.views %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="stats-note" style="width: 100%">
+        Most visits don't say where they came from, like those from apps,
+        email, and typed addresses, so they aren't included.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="ai">What AI assistants read, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th>Page</th><th>Fetches</th></tr></thead>
+        <tbody>
+          {% for p in cf.ai.pages %}
+          <tr><td class="path"><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.fetches %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="stats-note" style="width: 100%">
+        Pages that assistants fetched to answer someone
+        ({% for a in cf.ai.assistants %}{{ a.name }} {% include stats_number.html n=a.fetches %}{% unless forloop.last %}, {% endunless %}{% endfor %}),
+        which doesn't include crawling for training or search.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="feeds">Feed subscribers</h2>
+    <div class="stats-block">
+      <div class="stats-tiles">
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=cf.feed_subscribers.aggregators %}</div><div class="label">via aggregators</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=cf.feed_subscribers.others %}</div><div class="label">other readers</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=cf.feed_subscribers.total %}</div><div class="label">total</div></div>
+      </div>
+      <p class="stats-note" style="width: 100%">
+        On {{ cf.feed_subscribers.date | date: '%B %-d' }}. Aggregators like
+        Feedly report how many subscribers they fetch the feed for. Every other
+        distinct feed reader counts as one, which undercounts people who use
+        the same app.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="pages">Top pages besides writing, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th>Page</th><th>Views</th></tr></thead>
+        <tbody>
+          {% for p in cf.pages %}
+          <tr><td class="path">{{ p.path }}</td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="bots">Top bots, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th>Bot</th><th>Requests</th><th>Share</th></tr></thead>
+        <tbody>
+          {% for b in cf.bots %}
+          <tr><td class="path">{{ b.name }}{% if b.kind %}<span class="tag">{{ b.kind }}</span>{% endif %}</td><td class="n">{% include stats_number.html n=b.requests %}</td><td class="n">{% if b.share < 1 %}&lt;1{% else %}{{ b.share | round }}{% endif %}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="stats-note" style="width: 100%">
+        Share is of requests, other than for the feed, by anything that
+        doesn't present itself as an ordinary browser.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="countries">Where humans connect from, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <table class="stats-table">
+        <thead><tr><th>Country</th><th>Views</th><th>Share</th></tr></thead>
+        <tbody>
+          {% for c in cf.countries %}
+          <tr><td>{{ c.name }}</td><td class="n">{% include stats_number.html n=c.views %}</td><td class="n">{% if c.share < 1 %}&lt;1{% else %}{{ c.share | round }}{% endif %}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="delivery">How the site is served, last {{ cf.detail.days }} days</h2>
+    <div class="stats-block">
+      <div class="stats-split">
+      <table class="stats-table">
+        <thead><tr><th>Cache results</th><th>Requests</th><th>Share</th></tr></thead>
+        <tbody>
+          {% for c in cf.delivery.cache %}
+          <tr><td>{{ c.name }}</td><td class="n">{% include stats_number.html n=c.requests %}</td><td class="n">{% if c.share < 1 %}&lt;1{% else %}{{ c.share | round }}{% endif %}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <table class="stats-table">
+        <thead><tr><th>Data by file type</th><th>Sent</th><th>Share</th></tr></thead>
+        <tbody>
+          {% for t in cf.delivery.file_types %}
+          <tr><td>{{ t.name }}</td><td class="n">{% include stats_number.html n=t.megabytes %} MB</td><td class="n">{% if t.share < 1 %}&lt;1{% else %}{{ t.share | round }}{% endif %}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="stats-note" style="width: 100%">
+        Requests by every kind of visitor, bots included. Half of responses
+        start within {{ cf.delivery.ttfb_p50 }} ms and 95% within
+        {{ cf.delivery.ttfb_p95 }} ms, measured at Cloudflare's edge, so that
+        doesn't include the trip to it.
+      </p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2 id="writing-stats">The writing itself</h2>
+    <p>
+      Counted from the posts each time the site is built. Covers
+      {{ stats.first_date | date: '%B %Y' }} through
+      {{ stats.last_date | date: '%B %Y' }}.
+    </p>
+
+    <div class="stats-block">
+      <div class="stats-tiles">
+        <div class="stats-tile"><div class="value">{{ stats.posts }}</div><div class="label">posts</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.words %}</div><div class="label">words</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.average_words %}</div><div class="label">words per post, on average</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.reading_hours }}</div><div class="label">hours to read it all</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.links %}</div><div class="label">links</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.sidenotes %}</div><div class="label">sidenotes</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.hn }}</div><div class="label">posts discussed on Hacker News</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.streak.weeks }}</div><div class="label">weeks in a row, longest streak</div></div>
+      </div>
+      <p class="stats-note">
+        The median post is {% include stats_number.html n=stats.median_words %} words.
+        The longest weekly streak ran from {{ stats.streak.from | date: '%B %-d, %Y' }}
+        to {{ stats.streak.to | date: '%B %-d, %Y' }}. Reading time assumes 250
+        words per minute. The {{ stats.fragments }} fragments are not counted here.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Posts per year</h3>
+    <div class="stats-block stats-bars">
+      {% for y in stats.years %}
+      <div class="row" title="{{ y.year }}: {{ y.posts }} posts">
+        <span class="name">{{ y.year }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ y.posts_pct }}%"></span><span class="num">{{ y.posts }}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h3>Words per year</h3>
+    <div class="stats-block stats-bars">
+      {% for y in stats.years %}
+      <div class="row" title="{{ y.year }}: {{ y.words }} words, {{ y.average_words }} per post">
+        <span class="name">{{ y.year }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ y.words_pct }}%"></span><span class="num">{% include stats_number.html n=y.words %}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h3>Posts by month</h3>
+    <div class="stats-block">
+      <table class="stats-calendar">
+        <thead>
+          <tr>
+            <th></th>
+            {% for m in stats.months %}<th scope="col">{{ m | slice: 0 }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in stats.calendar %}
+          <tr>
+            <th scope="row">{{ row.year }}</th>
+            {% for c in row.cells %}<td class="l{{ c.level }}" title="{{ c.month }} {{ row.year }}: {{ c.count }} {% if c.count == 1 %}post{% else %}posts{% endif %}">{{ c.count }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Day of the week published</h3>
+    <div class="stats-block stats-bars">
+      {% for d in stats.weekdays %}
+      <div class="row" title="{{ d.name }}: {{ d.posts }} posts">
+        <span class="name">{{ d.name }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ d.posts_pct }}%"></span><span class="num">{{ d.posts }}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h3>Longest posts</h3>
+    <div class="stats-block">
+      <table class="stats-longest">
+        {% for p in stats.longest %}
+        <tr>
+          <td><a href="{{ p.url }}">{{ p.title }}</a> <span class="when">{{ p.date | date: '%b %Y' }}</span></td>
+          <td class="n">{% include stats_number.html n=p.words %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  {% if cf.charts %}
+  <section class="stats-method">
+    <h2 id="method">How it's counted</h2>
+    <p>
+      Every request to this site goes through Cloudflare, which keeps daily
+      totals for a year and a sampled log of individual requests for about a
+      month. A script reads both through Cloudflare's analytics API and saves
+      a summary that this page is built from, so the page is only as fresh
+      as the last time the script ran. Nothing is measured in your browser
+      for it.
+    </p>
+    <p>
+      Cloudflare doesn't expose individual visitors, so unlike a page built
+      from raw logs, kinds of visitor are told apart one request at a time
+      and counted in page views (successful requests for an HTML page):
+    </p>
+    <ul>
+      <li><strong>Humans</strong> sent an ordinary browser's user agent and connected over HTTP/2 or HTTP/3, like every current browser does. Scrapers that imitate a browser well are counted here too, so this overcounts somewhat.</li>
+      <li><strong>Suspicious browsers</strong> sent a browser's user agent but connected over HTTP/1, which real browsers almost never do.</li>
+      <li><strong>Bots</strong> say they aren't a browser, like search crawlers, AI scrapers, link previewers, and curl.</li>
+      <li><strong>Feed readers</strong> are counted by requests for the feed, whatever fetched it.</li>
+    </ul>
+    <p>
+      Writing, pages, referrers and countries are ranked by human page views.
+      The year-long charts of page views and visitors are Cloudflare's own
+      daily totals, which include every kind of visitor.
+    </p>
+  </section>
+  {% endif %}
+</article>
+
+<script>
+  // Crosshair and readout for the daily charts.
+  document.querySelectorAll("svg.stats-chart").forEach(function (svg) {
+    var points = JSON.parse(svg.dataset.points);
+    var left = +svg.dataset.left, right = +svg.dataset.right;
+    var top = +svg.dataset.top, bottom = +svg.dataset.bottom, max = +svg.dataset.max;
+    var ns = "http://www.w3.org/2000/svg";
+    var hair = document.createElementNS(ns, "line");
+    hair.setAttribute("class", "hair");
+    hair.setAttribute("y1", top);
+    hair.setAttribute("y2", bottom);
+    var dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("r", 4);
+    dot.setAttribute("fill", svg.dataset.color);
+    dot.setAttribute("stroke", "#fffff8");
+    dot.setAttribute("stroke-width", 2);
+    hair.style.display = dot.style.display = "none";
+    svg.appendChild(hair);
+    svg.appendChild(dot);
+    var tip = document.createElement("div");
+    tip.className = "stats-tip";
+    var value = document.createElement("strong");
+    var label = document.createElement("span");
+    tip.appendChild(value);
+    tip.appendChild(document.createElement("br"));
+    tip.appendChild(label);
+    svg.parentNode.appendChild(tip);
+
+    function show(event) {
+      var box = svg.getBoundingClientRect();
+      var scale = box.width / svg.viewBox.baseVal.width;
+      var vx = (event.clientX - box.left) / scale;
+      var i = Math.round(((vx - left) / (right - left)) * (points.length - 1));
+      i = Math.max(0, Math.min(points.length - 1, i));
+      var x = left + (i / Math.max(points.length - 1, 1)) * (right - left);
+      var y = bottom - (points[i][1] / max) * (bottom - top);
+      hair.setAttribute("x1", x);
+      hair.setAttribute("x2", x);
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      hair.style.display = dot.style.display = "";
+      value.textContent = points[i][1].toLocaleString("en-US") + " " + svg.dataset.unit;
+      label.textContent = points[i][0];
+      tip.style.display = "block";
+      var half = tip.offsetWidth / 2;
+      var px = Math.max(half, Math.min(box.width - half, x * scale));
+      tip.style.left = px + "px";
+      tip.style.top = svg.offsetTop + y * scale - 10 + "px";
+    }
+    function hide() {
+      hair.style.display = dot.style.display = "none";
+      tip.style.display = "none";
+    }
+    svg.addEventListener("pointermove", show);
+    svg.addEventListener("pointerdown", show);
+    svg.addEventListener("pointerleave", hide);
+  });
+</script>
