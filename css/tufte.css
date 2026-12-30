@@ -842,27 +842,27 @@ section > p.discussion {
 h1 .publication-name {
   display: none;
 }
-/* Small links under the home page heading */
-.home-nav {
-  margin: -0.6rem 0 0.4rem;
-}
-
-.home-nav a:link,
-.home-nav a:visited {
-  display: inline-block;
-  font-size: 1.1rem;
+/* Site navigation at the top of the home and stats pages */
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 1.2rem;
   font-variant: small-caps;
   letter-spacing: 0.08em;
+}
+
+.site-nav a:link,
+.site-nav a:visited {
   color: #6b6b63;
   background: none;
   text-shadow: none;
   text-decoration: none;
-  border: 1px solid #dcdccf;
-  border-radius: 3px;
-  padding: 0.1rem 0.6rem 0.2rem;
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid transparent;
 }
 
-.home-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: #111;
-  border-color: #111;
+  border-bottom-color: #111;
 }
