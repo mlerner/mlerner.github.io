@@ -2927,7 +2927,7 @@
       "suspicious": 120,
       "bots": 780,
       "feeds": 6060,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-01",
@@ -2935,7 +2935,7 @@
       "suspicious": 100,
       "bots": 1080,
       "feeds": 6500,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-02",
@@ -2943,7 +2943,7 @@
       "suspicious": 240,
       "bots": 1300,
       "feeds": 6330,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-03",
@@ -2951,7 +2951,7 @@
       "suspicious": 150,
       "bots": 540,
       "feeds": 5510,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-04",
@@ -2959,7 +2959,7 @@
       "suspicious": 90,
       "bots": 500,
       "feeds": 5730,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-05",
@@ -2967,7 +2967,7 @@
       "suspicious": 60,
       "bots": 460,
       "feeds": 6090,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-06",
@@ -2975,7 +2975,7 @@
       "suspicious": 80,
       "bots": 550,
       "feeds": 6040,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-07",
@@ -2983,7 +2983,7 @@
       "suspicious": 90,
       "bots": 430,
       "feeds": 6240,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-08",
@@ -2991,7 +2991,7 @@
       "suspicious": 110,
       "bots": 500,
       "feeds": 5870,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-09",
@@ -2999,7 +2999,7 @@
       "suspicious": 30,
       "bots": 280,
       "feeds": 6670,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-10",
@@ -3007,7 +3007,7 @@
       "suspicious": 60,
       "bots": 460,
       "feeds": 6250,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-11",
@@ -3015,305 +3015,305 @@
       "suspicious": 400,
       "bots": 380,
       "feeds": 6440,
-      "grain": 10
+      "grain": 1
     },
     {
       "date": "2026-12-12",
-      "humans": 100,
-      "suspicious": 140,
-      "bots": 350,
-      "feeds": 6230,
-      "grain": 10
+      "humans": 121,
+      "suspicious": 139,
+      "bots": 298,
+      "feeds": 6361,
+      "grain": 1
     },
     {
       "date": "2026-12-13",
-      "humans": 320,
-      "suspicious": 270,
-      "bots": 530,
-      "feeds": 5940,
-      "grain": 10
+      "humans": 189,
+      "suspicious": 205,
+      "bots": 480,
+      "feeds": 6015,
+      "grain": 1
     },
     {
       "date": "2026-12-14",
-      "humans": 260,
-      "suspicious": 140,
-      "bots": 460,
-      "feeds": 5800,
-      "grain": 10
+      "humans": 224,
+      "suspicious": 112,
+      "bots": 520,
+      "feeds": 5921,
+      "grain": 1
     },
     {
       "date": "2026-12-15",
-      "humans": 180,
-      "suspicious": 180,
-      "bots": 320,
-      "feeds": 6480,
-      "grain": 10
+      "humans": 192,
+      "suspicious": 159,
+      "bots": 412,
+      "feeds": 6351,
+      "grain": 1
     },
     {
       "date": "2026-12-16",
-      "humans": 190,
+      "humans": 203,
       "suspicious": 110,
-      "bots": 530,
-      "feeds": 5830,
-      "grain": 10
+      "bots": 537,
+      "feeds": 6517,
+      "grain": 1
     },
     {
       "date": "2026-12-17",
-      "humans": 170,
-      "suspicious": 90,
-      "bots": 450,
-      "feeds": 6130,
-      "grain": 10
+      "humans": 153,
+      "suspicious": 98,
+      "bots": 503,
+      "feeds": 6292,
+      "grain": 1
     },
     {
       "date": "2026-12-18",
-      "humans": 360,
-      "suspicious": 110,
-      "bots": 550,
-      "feeds": 6160,
-      "grain": 10
+      "humans": 304,
+      "suspicious": 153,
+      "bots": 445,
+      "feeds": 5985,
+      "grain": 1
     },
     {
       "date": "2026-12-19",
-      "humans": 200,
-      "suspicious": 90,
-      "bots": 540,
-      "feeds": 5930,
-      "grain": 10
+      "humans": 230,
+      "suspicious": 113,
+      "bots": 574,
+      "feeds": 6412,
+      "grain": 1
     },
     {
       "date": "2026-12-20",
-      "humans": 290,
-      "suspicious": 130,
-      "bots": 450,
-      "feeds": 6230,
-      "grain": 10
+      "humans": 234,
+      "suspicious": 151,
+      "bots": 494,
+      "feeds": 6441,
+      "grain": 1
     },
     {
       "date": "2026-12-21",
-      "humans": 220,
-      "suspicious": 240,
-      "bots": 530,
-      "feeds": 7160,
-      "grain": 10
+      "humans": 219,
+      "suspicious": 248,
+      "bots": 488,
+      "feeds": 6883,
+      "grain": 1
     },
     {
       "date": "2026-12-22",
-      "humans": 240,
-      "suspicious": 340,
-      "bots": 530,
-      "feeds": 6590,
-      "grain": 10
+      "humans": 224,
+      "suspicious": 176,
+      "bots": 452,
+      "feeds": 6724,
+      "grain": 1
     },
     {
       "date": "2026-12-23",
-      "humans": 260,
-      "suspicious": 110,
-      "bots": 220,
-      "feeds": 6860,
-      "grain": 10
+      "humans": 271,
+      "suspicious": 103,
+      "bots": 403,
+      "feeds": 6814,
+      "grain": 1
     },
     {
       "date": "2026-12-24",
-      "humans": 90,
-      "suspicious": 160,
-      "bots": 400,
-      "feeds": 6560,
-      "grain": 10
+      "humans": 121,
+      "suspicious": 87,
+      "bots": 398,
+      "feeds": 6733,
+      "grain": 1
     },
     {
       "date": "2026-12-25",
-      "humans": 440,
-      "suspicious": 180,
-      "bots": 810,
-      "feeds": 6500,
-      "grain": 10
+      "humans": 370,
+      "suspicious": 141,
+      "bots": 648,
+      "feeds": 6685,
+      "grain": 1
     },
     {
       "date": "2026-12-26",
-      "humans": 190,
-      "suspicious": 150,
-      "bots": 320,
-      "feeds": 6970,
-      "grain": 10
+      "humans": 247,
+      "suspicious": 144,
+      "bots": 372,
+      "feeds": 6621,
+      "grain": 1
     },
     {
       "date": "2026-12-27",
-      "humans": 180,
-      "suspicious": 100,
-      "bots": 640,
-      "feeds": 7070,
-      "grain": 10
+      "humans": 199,
+      "suspicious": 97,
+      "bots": 496,
+      "feeds": 6554,
+      "grain": 1
     },
     {
       "date": "2026-12-28",
-      "humans": 110,
-      "suspicious": 90,
-      "bots": 390,
-      "feeds": 6390,
-      "grain": 10
+      "humans": 207,
+      "suspicious": 80,
+      "bots": 497,
+      "feeds": 6635,
+      "grain": 1
     },
     {
       "date": "2026-12-29",
       "humans": 300,
-      "suspicious": 140,
-      "bots": 610,
-      "feeds": 6750,
-      "grain": 10
+      "suspicious": 89,
+      "bots": 585,
+      "feeds": 6645,
+      "grain": 1
     }
   ],
   "writing": [
     {
-      "path": "/2023/03/28/ambry-linkedins-scalable-geo-distributed-object-store.html",
-      "views": 150
-    },
-    {
-      "path": "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html",
-      "views": 150
-    },
-    {
       "path": "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html",
-      "views": 140
+      "views": 169
     },
     {
       "path": "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html",
-      "views": 140
-    },
-    {
-      "path": "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html",
-      "views": 130
+      "views": 134
     },
     {
       "path": "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention.html",
-      "views": 130
-    },
-    {
-      "path": "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html",
-      "views": 130
+      "views": 131
     },
     {
       "path": "/2025/01/03/resiliency-at-scale-managing-googles-tpuv4-machine-learning-supercomputer.html",
-      "views": 130
+      "views": 131
     },
     {
-      "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
-      "views": 120
+      "path": "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html",
+      "views": 125
     },
     {
-      "path": "/2021/08/29/a-linux-kernel-implementation-of-the-homa-transport-protocol.html",
-      "views": 120
-    },
-    {
-      "path": "/2023/02/27/metas-next-generation-realtime-monitoring-and-analytics-platform.html",
-      "views": 120
+      "path": "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html",
+      "views": 124
     },
     {
       "path": "/2023/07/23/defcon-preventing-overload-with-graceful-feature-degradation.html",
       "views": 120
     },
     {
+      "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
+      "views": 119
+    },
+    {
+      "path": "/2023/06/29/towards-an-adaptable-systems-architecture-for-memory-tiering-at-warehouse-scale.html",
+      "views": 111
+    },
+    {
+      "path": "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls.html",
+      "views": 106
+    },
+    {
+      "path": "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html",
+      "views": 102
+    },
+    {
+      "path": "/2021/08/29/a-linux-kernel-implementation-of-the-homa-transport-protocol.html",
+      "views": 100
+    },
+    {
+      "path": "/2023/12/27/2023-and-looking-forward-to-2024.html",
+      "views": 97
+    },
+    {
+      "path": "/2022/10/31/design-and-evaluation-of-ipfs-a-storage-layer-for-the-decentralized-web.html",
+      "views": 93
+    },
+    {
       "path": "/2020/03/22/understanding-googles-file-system.html",
-      "views": 100
-    },
-    {
-      "path": "/2023/01/19/elastic-cloud-services-scaling-snowflakes-control-plane.html",
-      "views": 100
-    },
-    {
-      "path": "/2020/05/08/understanding-raft-consensus.html",
-      "views": 90
+      "views": 91
     }
   ],
   "all_time": {
     "since": "2026-11-30",
     "through": "2026-12-29",
     "paths": {
-      "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html": 140,
-      "/2021/12/28/ghost-fast-and-flexible-user-space-delegation-of-linux-scheduling.html": 80,
-      "/2022/10/31/design-and-evaluation-of-ipfs-a-storage-layer-for-the-decentralized-web.html": 60,
-      "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention.html": 130,
-      "/2021/06/27/ray-a-distributed-framework-for-emerging-ai-applications.html": 40,
-      "/2021/07/31/pash-light-touch-data-parallel-shell-processing.html": 50,
-      "/2022/07/11/metastable-failures-in-the-wild.html": 80,
-      "/2023/04/16/perseus-a-fail-slow-detection-framework-for-cloud-storage-systems.html": 60,
-      "/2021/10/13/tao-facebooks-distributed-data-store-for-the-social-graph.html": 40,
-      "/2020/03/22/understanding-googles-file-system.html": 100,
-      "/2021/08/29/a-linux-kernel-implementation-of-the-homa-transport-protocol.html": 120,
-      "/2021/12/30/conferences-2022.html": 30,
-      "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html": 140,
-      "/2021/11/28/selecting-papers-to-read.html": 80,
-      "/2021/08/14/systems-conferences-2021.html": 40,
-      "/2021/06/17/firecracker-lightweight-virtualization-for-serverless-applications.html": 30,
-      "/2020/05/09/understanding-raft-consensus-part-2.html": 90,
-      "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html": 130,
-      "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html": 120,
-      "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls.html": 80,
-      "/2022/01/08/shard-manager-a-generic-shard-management-framework-for-geo-distributed-applications.html": 70,
-      "/2021/12/11/kangaroo-caching-billions-of-tiny-objects-on-flash.html": 90,
-      "/2025/01/03/resiliency-at-scale-managing-googles-tpuv4-machine-learning-supercomputer.html": 130,
-      "/2021/10/31/rudra-finding-memory-safety-bugs-in-rust-at-the-ecosystem-scale.html": 60,
-      "/2021/05/31/scaling-memcache-at-facebook.html": 80,
-      "/2020/05/08/understanding-raft-consensus.html": 90,
-      "/2021/11/09/the-demikernel-datapath-os-architecture-for-microsecond-scale-datacenter-systems.html": 80,
-      "/2022/05/15/druid-a-real-time-analytical-data-store.html": 50,
-      "/2022/04/24/monarch-googles-planet-scale-in-memory-time-series-database.html": 80,
-      "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html": 130,
-      "/2023/06/29/towards-an-adaptable-systems-architecture-for-memory-tiering-at-warehouse-scale.html": 80,
-      "/2023/12/27/2023-and-looking-forward-to-2024.html": 80,
-      "/2022/07/03/sundial-fault-tolerant-clock-synchronization-for-datacenters.html": 50,
-      "/2021/10/10/scaling-large-production-clusters-with-partitioned-synchronization.html": 50,
-      "/2022/10/08/sdn-in-the-stratosphere-loons-aerospace-mesh-network.html": 30,
-      "/2021/08/07/posh-a-data-aware-shell.html": 40,
-      "/2021/08/15/a-linux-kernel-implementation-of-the-homa-transport-protocol.html": 50,
-      "/2022/12/13/jupiter-rising-a-decade-of-clos-topologies-and-centralized-control-in-googles-datacenter-network.html": 60,
-      "/2021/11/30/faster-and-cheaper-serverless-computing-on-harvested-resources.html": 50,
-      "/2022/09/03/seven-years-in-the-life-of-hypergiants-off-nets.html": 80,
+      "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html": 134,
+      "/2021/12/28/ghost-fast-and-flexible-user-space-delegation-of-linux-scheduling.html": 75,
+      "/2021/07/31/pash-light-touch-data-parallel-shell-processing.html": 47,
+      "/2022/10/31/design-and-evaluation-of-ipfs-a-storage-layer-for-the-decentralized-web.html": 93,
+      "/2023/04/16/perseus-a-fail-slow-detection-framework-for-cloud-storage-systems.html": 70,
+      "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention.html": 131,
+      "/2020/03/22/understanding-googles-file-system.html": 91,
+      "/2021/10/13/tao-facebooks-distributed-data-store-for-the-social-graph.html": 65,
+      "/2021/06/27/ray-a-distributed-framework-for-emerging-ai-applications.html": 37,
+      "/2022/07/11/metastable-failures-in-the-wild.html": 86,
+      "/2021/08/29/a-linux-kernel-implementation-of-the-homa-transport-protocol.html": 100,
+      "/2021/12/30/conferences-2022.html": 46,
+      "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html": 125,
+      "/2020/05/09/understanding-raft-consensus-part-2.html": 64,
+      "/2021/11/28/selecting-papers-to-read.html": 53,
+      "/2021/08/14/systems-conferences-2021.html": 41,
+      "/2021/06/17/firecracker-lightweight-virtualization-for-serverless-applications.html": 41,
+      "/2021/10/31/rudra-finding-memory-safety-bugs-in-rust-at-the-ecosystem-scale.html": 81,
+      "/2025/01/03/resiliency-at-scale-managing-googles-tpuv4-machine-learning-supercomputer.html": 131,
+      "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html": 169,
+      "/2021/12/11/kangaroo-caching-billions-of-tiny-objects-on-flash.html": 67,
+      "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls.html": 106,
+      "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html": 119,
+      "/2022/01/08/shard-manager-a-generic-shard-management-framework-for-geo-distributed-applications.html": 90,
+      "/2022/04/24/monarch-googles-planet-scale-in-memory-time-series-database.html": 67,
+      "/2020/05/08/understanding-raft-consensus.html": 64,
+      "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html": 124,
+      "/2021/05/31/scaling-memcache-at-facebook.html": 77,
+      "/2022/05/15/druid-a-real-time-analytical-data-store.html": 59,
+      "/2021/11/09/the-demikernel-datapath-os-architecture-for-microsecond-scale-datacenter-systems.html": 39,
+      "/2021/10/10/scaling-large-production-clusters-with-partitioned-synchronization.html": 51,
+      "/2023/12/27/2023-and-looking-forward-to-2024.html": 97,
+      "/2022/07/03/sundial-fault-tolerant-clock-synchronization-for-datacenters.html": 39,
+      "/2023/06/29/towards-an-adaptable-systems-architecture-for-memory-tiering-at-warehouse-scale.html": 111,
+      "/2021/08/07/posh-a-data-aware-shell.html": 41,
+      "/2022/10/08/sdn-in-the-stratosphere-loons-aerospace-mesh-network.html": 61,
+      "/2022/12/13/jupiter-rising-a-decade-of-clos-topologies-and-centralized-control-in-googles-datacenter-network.html": 73,
+      "/2021/08/15/a-linux-kernel-implementation-of-the-homa-transport-protocol.html": 49,
       "/2023/07/23/defcon-preventing-overload-with-graceful-feature-degradation.html": 120,
-      "/2022/07/24/automatic-reliability-testing-for-cluster-management-controllers.html": 90,
-      "/2022/06/04/data-parallel-actors-a-programming-model-for-scalable-query-serving-systems.html": 70,
-      "/2023/03/28/ambry-linkedins-scalable-geo-distributed-object-store.html": 150,
-      "/2023/02/27/metas-next-generation-realtime-monitoring-and-analytics-platform.html": 120,
-      "/2022/01/13/the-ties-that-un-bind-decoupling-ip-from-web-services-and-sockets-for-robust-addressing-agility-at-cdn-scale.html": 50,
-      "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html": 150,
-      "/2023/01/19/elastic-cloud-services-scaling-snowflakes-control-plane.html": 100,
-      "/2021/07/14/unix-shell-programming-the-next-50-years.html": 60,
-      "/2021/07/24/from-laptop-to-lambda-outsourcing-everyday-jobs-to-thousands-of-transient-functional-containers.html": 40,
-      "/2021/03/28/noria-dynamic.html": 60,
-      "/2021/10/23/ramp-tao-layering-atomic-transactions-on-facebooks-online-tao-data-store.html": 20,
-      "/2023/01/16/conferences-2023.html": 20,
-      "/2021/05/23/reflecting-on-2020.html": 30,
-      "/2021/11/23/log-structured-protocols-in-delos.html": 30,
-      "/2021/07/07/breakfast-of-champions-towards-zero-copy-serialization-with-nic-scatter-gather.html": 10
+      "/2022/09/03/seven-years-in-the-life-of-hypergiants-off-nets.html": 62,
+      "/2022/07/24/automatic-reliability-testing-for-cluster-management-controllers.html": 69,
+      "/2023/03/28/ambry-linkedins-scalable-geo-distributed-object-store.html": 63,
+      "/2022/06/04/data-parallel-actors-a-programming-model-for-scalable-query-serving-systems.html": 53,
+      "/2021/11/30/faster-and-cheaper-serverless-computing-on-harvested-resources.html": 40,
+      "/2023/02/27/metas-next-generation-realtime-monitoring-and-analytics-platform.html": 69,
+      "/2023/01/19/elastic-cloud-services-scaling-snowflakes-control-plane.html": 67,
+      "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html": 102,
+      "/2022/01/13/the-ties-that-un-bind-decoupling-ip-from-web-services-and-sockets-for-robust-addressing-agility-at-cdn-scale.html": 54,
+      "/2021/07/24/from-laptop-to-lambda-outsourcing-everyday-jobs-to-thousands-of-transient-functional-containers.html": 51,
+      "/2021/07/14/unix-shell-programming-the-next-50-years.html": 68,
+      "/2021/03/28/noria-dynamic.html": 45,
+      "/2021/10/23/ramp-tao-layering-atomic-transactions-on-facebooks-online-tao-data-store.html": 35,
+      "/2021/07/07/breakfast-of-champions-towards-zero-copy-serialization-with-nic-scatter-gather.html": 29,
+      "/2021/05/23/reflecting-on-2020.html": 21,
+      "/2023/01/16/conferences-2023.html": 33,
+      "/2021/11/23/log-structured-protocols-in-delos.html": 22
     }
   },
   "pages": [
     {
       "path": "/",
-      "views": 1810
-    },
-    {
-      "path": "/fragments/RE",
-      "views": 110
-    },
-    {
-      "path": "/fragments/CTFs",
-      "views": 90
+      "views": 1931
     },
     {
       "path": "/fragments/Bug-Bounty-Hunting",
-      "views": 80
+      "views": 75
     },
     {
       "path": "/fragments/drovorub-and-fancy-bear",
-      "views": 60
+      "views": 74
+    },
+    {
+      "path": "/fragments/RE",
+      "views": 69
+    },
+    {
+      "path": "/fragments/CTFs",
+      "views": 64
     },
     {
       "path": "/yearly/review/2020/03/01/looking-ahead-in-2020.html",
-      "views": 50
+      "views": 58
     },
     {
       "path": "/fragments/thoughts-on-reviewing-books",
-      "views": 40
+      "views": 53
     },
     {
       "path": "/post/2019/01/12/NewBlog.html",
@@ -3321,113 +3321,149 @@
     },
     {
       "path": "/OSDI+%2B+Usenix+ATC+2023/Papers+to+Read",
-      "views": 10
+      "views": 4
+    },
+    {
+      "path": "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention",
+      "views": 1
     }
   ],
   "referrers": [
     {
       "name": "Google",
-      "views": 140
-    },
-    {
-      "name": "Hacker News",
-      "views": 40
+      "views": 101
     },
     {
       "name": "aocr.org",
-      "views": 40
+      "views": 44
+    },
+    {
+      "name": "Hacker News",
+      "views": 27
     },
     {
       "name": "tl.sunshineclinic.org",
-      "views": 40
-    },
-    {
-      "name": "Reddit",
-      "views": 10
+      "views": 25
     },
     {
       "name": "katherinemohr.github.io",
-      "views": 10
+      "views": 14
     },
     {
-      "name": "serpcraft.online",
-      "views": 10
+      "name": "Facebook",
+      "views": 6
+    },
+    {
+      "name": "Reddit",
+      "views": 2
+    },
+    {
+      "name": "Bing",
+      "views": 1
+    },
+    {
+      "name": "Brave",
+      "views": 1
+    },
+    {
+      "name": "DuckDuckGo",
+      "views": 1
+    },
+    {
+      "name": "LinkedIn",
+      "views": 1
+    },
+    {
+      "name": "Lobsters",
+      "views": 1
+    },
+    {
+      "name": "Substack",
+      "views": 1
+    },
+    {
+      "name": "ift.tt",
+      "views": 1
+    },
+    {
+      "name": "lowendtalk.com",
+      "views": 1
     }
   ],
   "countries": [
     {
       "name": "United States",
-      "views": 2300,
-      "share": 31.1
+      "views": 1918,
+      "share": 30.0
+    },
+    {
+      "name": "United Kingdom",
+      "views": 551,
+      "share": 8.6
     },
     {
       "name": "Germany",
-      "views": 700,
-      "share": 9.5
-    },
-    {
-      "name": "Belgium",
-      "views": 600,
-      "share": 8.1
+      "views": 413,
+      "share": 6.5
     },
     {
       "name": "Brazil",
-      "views": 400,
+      "views": 343,
       "share": 5.4
     },
     {
       "name": "China",
-      "views": 400,
-      "share": 5.4
+      "views": 294,
+      "share": 4.6
     },
     {
-      "name": "United Kingdom",
-      "views": 300,
-      "share": 4.1
-    },
-    {
-      "name": "Sweden",
-      "views": 300,
-      "share": 4.1
-    },
-    {
-      "name": "India",
-      "views": 200,
-      "share": 2.7
+      "name": "Belgium",
+      "views": 246,
+      "share": 3.9
     },
     {
       "name": "Colombia",
       "views": 200,
-      "share": 2.7
+      "share": 3.1
     },
     {
-      "name": "Switzerland",
-      "views": 100,
-      "share": 1.4
-    },
-    {
-      "name": "France",
-      "views": 100,
-      "share": 1.4
-    },
-    {
-      "name": "BO",
-      "views": 100,
-      "share": 1.4
+      "name": "India",
+      "views": 169,
+      "share": 2.6
     },
     {
       "name": "Netherlands",
-      "views": 100,
-      "share": 1.4
+      "views": 163,
+      "share": 2.6
     },
     {
-      "name": "Portugal",
-      "views": 100,
-      "share": 1.4
+      "name": "France",
+      "views": 135,
+      "share": 2.1
+    },
+    {
+      "name": "Ukraine",
+      "views": 134,
+      "share": 2.1
+    },
+    {
+      "name": "Argentina",
+      "views": 127,
+      "share": 2.0
     },
     {
       "name": "Ecuador",
-      "views": 100,
+      "views": 125,
+      "share": 2.0
+    },
+    {
+      "name": "Singapore",
+      "views": 103,
+      "share": 1.6
+    },
+    {
+      "name": "Venezuela",
+      "views": 87,
       "share": 1.4
     }
   ],
@@ -3435,77 +3471,85 @@
     "pages": [
       {
         "path": "/",
-        "fetches": 90
-      },
-      {
-        "path": "/2021/05/31/scaling-memcache-at-facebook.html",
-        "fetches": 60
+        "fetches": 61
       },
       {
         "path": "/assets/pdf/adaptable.pdf",
         "fetches": 50
       },
       {
-        "path": "/2020/03/22/understanding-googles-file-system.html",
-        "fetches": 30
-      },
-      {
-        "path": "/2022/04/24/monarch-googles-planet-scale-in-memory-time-series-database.html",
-        "fetches": 20
-      },
-      {
-        "path": "/2022/07/11/metastable-failures-in-the-wild.html",
-        "fetches": 20
+        "path": "/2021/05/31/scaling-memcache-at-facebook.html",
+        "fetches": 49
       },
       {
         "path": "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html",
-        "fetches": 20
+        "fetches": 23
       },
       {
-        "path": "/fragments/Bug-Bounty-Hunting",
-        "fetches": 20
+        "path": "/robots.txt",
+        "fetches": 23
       },
       {
-        "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
-        "fetches": 10
-      },
-      {
-        "path": "/2021/06/23/metastable-failures-in-distributed-systems.html",
-        "fetches": 10
-      },
-      {
-        "path": "/2021/10/13/tao-facebooks-distributed-data-store-for-the-social-graph.html",
-        "fetches": 10
-      },
-      {
-        "path": "/2022/01/08/shard-manager-a-generic-shard-management-framework-for-geo-distributed-applications.html",
-        "fetches": 10
-      },
-      {
-        "path": "/2022/03/13/building-a-large-scale-distributed-storage-system-based-on-raft.html",
-        "fetches": 10
-      },
-      {
-        "path": "/2022/07/24/automatic-reliability-testing-for-cluster-management-controllers.html",
-        "fetches": 10
+        "path": "/2020/03/22/understanding-googles-file-system.html",
+        "fetches": 21
       },
       {
         "path": "/2022/10/08/sdn-in-the-stratosphere-loons-aerospace-mesh-network.html",
+        "fetches": 15
+      },
+      {
+        "path": "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html",
+        "fetches": 14
+      },
+      {
+        "path": "/2022/01/08/shard-manager-a-generic-shard-management-framework-for-geo-distributed-applications.html",
+        "fetches": 13
+      },
+      {
+        "path": "/2023/07/23/defcon-preventing-overload-with-graceful-feature-degradation.html",
+        "fetches": 12
+      },
+      {
+        "path": "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls.html",
+        "fetches": 12
+      },
+      {
+        "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
+        "fetches": 11
+      },
+      {
+        "path": "/2022/04/24/monarch-googles-planet-scale-in-memory-time-series-database.html",
         "fetches": 10
+      },
+      {
+        "path": "/distributed/systems/2020/03/22/understanding-googles-file-system.html",
+        "fetches": 10
+      },
+      {
+        "path": "/assets/papers/druid.pdf",
+        "fetches": 7
       }
     ],
     "assistants": [
       {
         "name": "Claude",
-        "fetches": 270
+        "fetches": 248
       },
       {
         "name": "ChatGPT",
-        "fetches": 200
+        "fetches": 185
       },
       {
         "name": "OpenCode",
-        "fetches": 10
+        "fetches": 12
+      },
+      {
+        "name": "Amzn",
+        "fetches": 3
+      },
+      {
+        "name": "Mistral",
+        "fetches": 3
       }
     ]
   },
@@ -3513,168 +3557,168 @@
     {
       "name": "Incomplete browser user agent",
       "kind": null,
-      "requests": 25470,
-      "share": 28.7
+      "requests": 25128,
+      "share": 28.5
     },
     {
       "name": "meta-webindexer",
       "kind": "AI crawler",
-      "requests": 14090,
-      "share": 15.9
+      "requests": 13526,
+      "share": 15.3
     },
     {
       "name": "No user agent",
       "kind": null,
-      "requests": 11220,
-      "share": 12.6
+      "requests": 11513,
+      "share": 13.1
     },
     {
       "name": "curl",
       "kind": "script",
-      "requests": 7750,
-      "share": 8.7
-    },
-    {
-      "name": "Bytespider",
-      "kind": "AI crawler",
-      "requests": 3320,
-      "share": 3.7
+      "requests": 7866,
+      "share": 8.9
     },
     {
       "name": "mwmbl-crawler",
       "kind": null,
-      "requests": 3300,
-      "share": 3.7
+      "requests": 3410,
+      "share": 3.9
+    },
+    {
+      "name": "Bytespider",
+      "kind": "AI crawler",
+      "requests": 3077,
+      "share": 3.5
     },
     {
       "name": "Googlebot",
       "kind": null,
-      "requests": 990,
-      "share": 1.1
-    },
-    {
-      "name": "OAI-SearchBot",
-      "kind": "AI crawler",
-      "requests": 920,
+      "requests": 894,
       "share": 1.0
     },
     {
       "name": "com.apple.WebKit.Networking",
       "kind": null,
-      "requests": 840,
+      "requests": 838,
+      "share": 1.0
+    },
+    {
+      "name": "OAI-SearchBot",
+      "kind": "AI crawler",
+      "requests": 836,
       "share": 0.9
     },
     {
       "name": "KeenableBot",
       "kind": null,
-      "requests": 680,
+      "requests": 676,
       "share": 0.8
     },
     {
       "name": "adverse-ingest_persona.py",
       "kind": null,
-      "requests": 610,
+      "requests": 636,
       "share": 0.7
     },
     {
       "name": "NetworkingExtension",
       "kind": null,
-      "requests": 590,
-      "share": 0.7
+      "requests": 547,
+      "share": 0.6
     },
     {
       "name": "multimodal-image-fetch",
       "kind": null,
-      "requests": 550,
+      "requests": 510,
       "share": 0.6
     },
     {
-      "name": "pircrawl",
+      "name": "stylecrawl-pilot",
       "kind": null,
-      "requests": 500,
-      "share": 0.6
+      "requests": 450,
+      "share": 0.5
     },
     {
-      "name": "Baiduspider-render",
-      "kind": null,
-      "requests": 480,
+      "name": "Amazonbot",
+      "kind": "AI crawler",
+      "requests": 446,
       "share": 0.5
     }
   ],
   "feed_subscribers": {
     "date": "2026-12-29",
-    "aggregators": 46,
-    "others": 93,
-    "total": 139
+    "aggregators": 339,
+    "others": 204,
+    "total": 543
   },
   "delivery": {
     "cache": [
       {
         "name": "Not cached",
-        "requests": 276030,
-        "share": 78.1
+        "requests": 276004,
+        "share": 78.3
       },
       {
         "name": "Not cacheable",
-        "requests": 27490,
+        "requests": 27405,
         "share": 7.8
       },
       {
         "name": "Miss",
-        "requests": 22470,
-        "share": 6.4
+        "requests": 21954,
+        "share": 6.2
       },
       {
         "name": "Hit, after a recheck",
-        "requests": 15700,
+        "requests": 15379,
         "share": 4.4
       },
       {
         "name": "Expired",
-        "requests": 7600,
+        "requests": 7921,
         "share": 2.2
       },
       {
         "name": "Hit",
-        "requests": 4100,
-        "share": 1.2
+        "requests": 4023,
+        "share": 1.1
       }
     ],
     "file_types": [
       {
         "name": "Feeds",
-        "megabytes": 1908,
-        "share": 38.9
+        "megabytes": 1931,
+        "share": 40.0
       },
       {
         "name": "Images",
-        "megabytes": 1424,
-        "share": 29.0
+        "megabytes": 1363,
+        "share": 28.3
       },
       {
         "name": "PDFs",
-        "megabytes": 956,
-        "share": 19.5
+        "megabytes": 923,
+        "share": 19.1
       },
       {
         "name": "Pages",
-        "megabytes": 379,
+        "megabytes": 373,
         "share": 7.7
       },
       {
-        "name": "Fonts",
-        "megabytes": 118,
+        "name": "Other",
+        "megabytes": 114,
         "share": 2.4
       },
       {
-        "name": "Other",
+        "name": "Fonts",
         "megabytes": 113,
-        "share": 2.3
+        "share": 2.4
       },
       {
         "name": "CSS and JavaScript",
-        "megabytes": 8,
-        "share": 0.2
+        "megabytes": 7,
+        "share": 0.1
       }
     ],
     "ttfb_p50": 89,

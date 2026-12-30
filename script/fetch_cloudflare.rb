@@ -89,7 +89,13 @@ def request(req)
   http = Net::HTTP.new(uri.host, uri.port, proxy&.host, proxy&.port, proxy&.user, proxy&.password)
   http.use_ssl = true
   http.read_timeout = 90
-  body = JSON.parse(http.request(req).body)
+  body = nil
+  5.times do |attempt|
+    body = JSON.parse(http.request(req).body)
+    break unless body['errors'].to_json =~ /rate limit/i
+
+    sleep 15 * (attempt + 1)
+  end
   errors = body['errors']
   abort("Cloudflare API error: #{errors.to_json}") if errors && !errors.empty?
   body
@@ -142,7 +148,6 @@ year_start = today - YEAR_DAYS
 detail_start = today - DETAIL_DAYS
 zone = zone_id
 
-range = %(date_geq: "#{detail_start}", date_leq: "#{last_day}")
 page_view = 'edgeResponseContentTypeName: "html", edgeResponseStatus: 200'
 # A page view that looks like a person's: a current browser over HTTP/2 or 3.
 human = %(#{page_view}, requestSource: "eyeball", userAgentBrowser_in: #{list(BROWSERS)}, ) +
@@ -152,40 +157,64 @@ data = graphql(zone, <<~GRAPHQL)
   daily: httpRequests1dGroups(limit: 400, filter: {date_geq: "#{year_start}", date_leq: "#{last_day}"}, orderBy: [date_ASC]) {
     dimensions { date } sum { requests pageViews bytes cachedRequests } uniq { uniques }
   }
-  kinds: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{range}, #{page_view}}) {
-    count dimensions { date userAgentBrowser clientRequestHTTPProtocol }
-  }
-  feeds: httpRequestsAdaptiveGroups(limit: 100, filter: {#{range}, clientRequestPath_in: #{list(FEED_PATHS)}}) {
-    count dimensions { date }
-  }
-  pages: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{range}, #{human}}, orderBy: [count_DESC]) {
-    count dimensions { date clientRequestPath }
-  }
-  referrers: httpRequestsAdaptiveGroups(limit: 200, filter: {#{range}, #{human}, clientRefererHost_neq: ""}, orderBy: [count_DESC]) {
-    count dimensions { clientRefererHost }
-  }
-  countries: httpRequestsAdaptiveGroups(limit: 250, filter: {#{range}, #{human}}, orderBy: [count_DESC]) {
-    count dimensions { clientCountryName }
-  }
-  ai: httpRequestsAdaptiveGroups(limit: 2000, filter: {#{range}, userAgent_like: "%-User%"}, orderBy: [count_DESC]) {
-    count dimensions { clientRequestPath userAgent }
-  }
-  agents: httpRequestsAdaptiveGroups(limit: 5000, filter: {#{range}, clientRequestPath_notin: #{list(FEED_PATHS)}}, orderBy: [count_DESC]) {
-    count dimensions { userAgent userAgentBrowser }
-  }
   feedReaders: httpRequestsAdaptiveGroups(limit: 2000, filter: {date: "#{last_day}", clientRequestPath_in: #{list(FEED_PATHS)}}, orderBy: [count_DESC]) {
     count dimensions { userAgent }
   }
-  cache: httpRequestsAdaptiveGroups(limit: 50, filter: {#{range}}, orderBy: [count_DESC]) {
-    count dimensions { cacheStatus }
-  }
-  types: httpRequestsAdaptiveGroups(limit: 200, filter: {#{range}}) {
-    count sum { edgeResponseBytes } dimensions { edgeResponseContentTypeName }
-  }
-  speed: httpRequestsAdaptiveGroups(limit: 1, filter: {#{range}}) {
+  speed: httpRequestsAdaptiveGroups(limit: 1, filter: {date_geq: "#{detail_start}", date_leq: "#{last_day}"}) {
     count quantiles { edgeTimeToFirstByteMsP50 edgeTimeToFirstByteMsP95 }
   }
 GRAPHQL
+
+# The detailed logs are sampled, and more coarsely the longer the period asked
+# for: a month in one request comes back as one request in ten, multiplied back
+# up, while a single day comes back whole. So the detail is fetched a day at a
+# time and added up here.
+def detail(zone, day, page_view, human)
+  on = %(date: "#{day}")
+  graphql(zone, <<~GRAPHQL)
+    kinds: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{on}, #{page_view}}) {
+      count dimensions { date userAgentBrowser clientRequestHTTPProtocol }
+    }
+    feeds: httpRequestsAdaptiveGroups(limit: 100, filter: {#{on}, clientRequestPath_in: #{list(FEED_PATHS)}}) {
+      count dimensions { date }
+    }
+    pages: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{on}, #{human}}, orderBy: [count_DESC]) {
+      count dimensions { date clientRequestPath }
+    }
+    referrers: httpRequestsAdaptiveGroups(limit: 2000, filter: {#{on}, #{human}, clientRefererHost_neq: ""}, orderBy: [count_DESC]) {
+      count dimensions { clientRefererHost }
+    }
+    countries: httpRequestsAdaptiveGroups(limit: 250, filter: {#{on}, #{human}}, orderBy: [count_DESC]) {
+      count dimensions { clientCountryName }
+    }
+    ai: httpRequestsAdaptiveGroups(limit: 2000, filter: {#{on}, userAgent_like: "%-User%"}, orderBy: [count_DESC]) {
+      count dimensions { clientRequestPath userAgent }
+    }
+    agents: httpRequestsAdaptiveGroups(limit: 5000, filter: {#{on}, clientRequestPath_notin: #{list(FEED_PATHS)}}, orderBy: [count_DESC]) {
+      count dimensions { userAgent userAgentBrowser }
+    }
+    cache: httpRequestsAdaptiveGroups(limit: 50, filter: {#{on}}, orderBy: [count_DESC]) {
+      count dimensions { cacheStatus }
+    }
+    types: httpRequestsAdaptiveGroups(limit: 200, filter: {#{on}}) {
+      count sum { edgeResponseBytes } dimensions { edgeResponseContentTypeName }
+    }
+  GRAPHQL
+end
+
+totals = Hash.new { |h, name| h[name] = {} }
+(detail_start..last_day).each do |day|
+  detail(zone, day, page_view, human).each do |name, groups|
+    groups.each do |g|
+      total = totals[name][g['dimensions']] ||= { 'count' => 0, 'dimensions' => g['dimensions'] }
+      total['count'] += g['count']
+      (g['sum'] || {}).each { |field, value| (total['sum'] ||= Hash.new(0))[field] += value }
+    end
+  end
+  sleep 0.5 # stay well under the API's rate limit
+end
+totals.each { |name, groups| data[name] = groups.values.sort_by { |g| -g['count'] } }
+%w[kinds feeds pages referrers countries ai agents cache types].each { |name| data[name] ||= [] }
 
 previous = File.exist?(OUTPUT) ? JSON.parse(File.read(OUTPUT)) : {}
 

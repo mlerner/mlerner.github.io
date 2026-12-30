@@ -112,8 +112,7 @@ title: "Stats"
     <p>
       Who visits this site, counted by Cloudflare, which sits in front of it.
       Covers {{ cf.from | date: '%b %-d, %Y' }} to {{ cf.to | date: '%b %-d, %Y' }} (UTC),
-      last updated {{ cf.updated | date: '%b %-d, %Y' }}. Cloudflare samples its
-      detailed logs, so small numbers are rounded.
+      last updated {{ cf.updated | date: '%b %-d, %Y' }}.
       See <a href="#method">how it's counted</a>.
     </p>
     <nav class="stats-nav">
@@ -193,11 +192,6 @@ title: "Stats"
           {% endfor %}
         </tbody>
       </table>
-      <p class="stats-note" style="width: 100%">
-        Estimates, in steps of 10: Cloudflare keeps about one request in ten
-        and multiplies back up, so a post shown at 150 was seen about 15 times.
-        Posts within 40 or so of each other are effectively tied.
-      </p>
     </div>
   </section>
 
@@ -459,8 +453,10 @@ title: "Stats"
     <h2 id="method">How it's counted</h2>
     <p>
       Every request to this site goes through Cloudflare, which keeps daily
-      totals for a year and a sampled log of individual requests for about a
-      month. A script reads both through Cloudflare's analytics API and saves
+      totals for a year and a log of individual requests for about a month.
+      Asked for a long period at once, that log is sampled and the counts
+      come back rounded; asked for a day at a time it is complete, so that
+      is how it is read here. A script reads both through Cloudflare's analytics API and saves
       a summary that this page is built from, so the page is only as fresh
       as the last time the script ran. Nothing is measured in your browser
       for it.
