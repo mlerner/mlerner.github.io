@@ -19,7 +19,8 @@ require 'uri'
 ZONE_NAME = ENV.fetch('CLOUDFLARE_ZONE', 'micahlerner.com')
 OUTPUT = File.expand_path('../_data/cloudflare.json', __dir__)
 API = 'https://api.cloudflare.com/client/v4'.freeze
-TOKEN = ENV['CLOUDFLARE_API_TOKEN'] or abort('Set CLOUDFLARE_API_TOKEN')
+TOKEN = ENV['CLOUDFLARE_API_TOKEN'].to_s
+abort('Set CLOUDFLARE_API_TOKEN') if TOKEN.empty?
 
 YEAR_DAYS = 364   # how far back daily totals go
 DETAIL_DAYS = 30  # how far back detailed (per page, per user agent) data goes

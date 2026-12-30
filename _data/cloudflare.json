@@ -2923,212 +2923,212 @@
   "kinds": [
     {
       "date": "2026-11-30",
-      "humans": 130,
-      "suspicious": 120,
-      "bots": 780,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6060
     },
     {
       "date": "2026-12-01",
-      "humans": 270,
-      "suspicious": 100,
-      "bots": 1080,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6500
     },
     {
       "date": "2026-12-02",
-      "humans": 170,
-      "suspicious": 240,
-      "bots": 1300,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6330
     },
     {
       "date": "2026-12-03",
-      "humans": 80,
-      "suspicious": 150,
-      "bots": 540,
+      "humans": 0,
+      "suspicious": 1000,
+      "bots": 2000,
       "feeds": 5510
     },
     {
       "date": "2026-12-04",
-      "humans": 170,
-      "suspicious": 90,
-      "bots": 500,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 5730
     },
     {
       "date": "2026-12-05",
-      "humans": 210,
-      "suspicious": 60,
-      "bots": 460,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 2000,
       "feeds": 6090
     },
     {
       "date": "2026-12-06",
-      "humans": 220,
-      "suspicious": 80,
-      "bots": 550,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6040
     },
     {
       "date": "2026-12-07",
-      "humans": 140,
-      "suspicious": 90,
-      "bots": 430,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6240
     },
     {
       "date": "2026-12-08",
-      "humans": 190,
-      "suspicious": 110,
-      "bots": 500,
+      "humans": 2000,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 5870
     },
     {
       "date": "2026-12-09",
-      "humans": 140,
-      "suspicious": 30,
-      "bots": 280,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6670
     },
     {
       "date": "2026-12-10",
-      "humans": 490,
-      "suspicious": 60,
-      "bots": 460,
+      "humans": 1000,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6250
     },
     {
       "date": "2026-12-11",
-      "humans": 170,
-      "suspicious": 400,
-      "bots": 380,
+      "humans": 0,
+      "suspicious": 1000,
+      "bots": 0,
       "feeds": 6440
     },
     {
       "date": "2026-12-12",
-      "humans": 100,
-      "suspicious": 140,
-      "bots": 350,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6230
     },
     {
       "date": "2026-12-13",
-      "humans": 320,
-      "suspicious": 270,
-      "bots": 530,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 5940
     },
     {
       "date": "2026-12-14",
-      "humans": 260,
-      "suspicious": 140,
-      "bots": 460,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 5800
     },
     {
       "date": "2026-12-15",
-      "humans": 180,
-      "suspicious": 180,
-      "bots": 320,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6480
     },
     {
       "date": "2026-12-16",
-      "humans": 190,
-      "suspicious": 110,
-      "bots": 530,
+      "humans": 1000,
+      "suspicious": 1000,
+      "bots": 1000,
       "feeds": 5830
     },
     {
       "date": "2026-12-17",
-      "humans": 170,
-      "suspicious": 90,
-      "bots": 450,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6130
     },
     {
       "date": "2026-12-18",
-      "humans": 360,
-      "suspicious": 110,
-      "bots": 550,
+      "humans": 1000,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6160
     },
     {
       "date": "2026-12-19",
-      "humans": 200,
-      "suspicious": 90,
-      "bots": 540,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 5930
     },
     {
       "date": "2026-12-20",
-      "humans": 290,
-      "suspicious": 130,
-      "bots": 450,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6230
     },
     {
       "date": "2026-12-21",
-      "humans": 220,
-      "suspicious": 240,
-      "bots": 530,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 7160
     },
     {
       "date": "2026-12-22",
-      "humans": 240,
-      "suspicious": 340,
-      "bots": 530,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 2000,
       "feeds": 6590
     },
     {
       "date": "2026-12-23",
-      "humans": 260,
-      "suspicious": 110,
-      "bots": 220,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6860
     },
     {
       "date": "2026-12-24",
-      "humans": 90,
-      "suspicious": 160,
-      "bots": 400,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6560
     },
     {
       "date": "2026-12-25",
-      "humans": 440,
-      "suspicious": 180,
-      "bots": 810,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 6500
     },
     {
       "date": "2026-12-26",
-      "humans": 190,
-      "suspicious": 150,
-      "bots": 320,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6970
     },
     {
       "date": "2026-12-27",
-      "humans": 180,
-      "suspicious": 100,
-      "bots": 640,
+      "humans": 2000,
+      "suspicious": 0,
+      "bots": 1000,
       "feeds": 7070
     },
     {
       "date": "2026-12-28",
-      "humans": 110,
-      "suspicious": 90,
-      "bots": 390,
+      "humans": 0,
+      "suspicious": 0,
+      "bots": 0,
       "feeds": 6390
     },
     {
       "date": "2026-12-29",
-      "humans": 300,
-      "suspicious": 140,
-      "bots": 610,
+      "humans": 1000,
+      "suspicious": 2000,
+      "bots": 2000,
       "feeds": 6750
     }
   ],
@@ -3327,78 +3327,78 @@
   "countries": [
     {
       "name": "United States",
-      "views": 1890,
-      "share": 29.2
-    },
-    {
-      "name": "United Kingdom",
-      "views": 530,
-      "share": 8.2
+      "views": 2300,
+      "share": 31.1
     },
     {
       "name": "Germany",
-      "views": 420,
-      "share": 6.5
-    },
-    {
-      "name": "Brazil",
-      "views": 330,
-      "share": 5.1
-    },
-    {
-      "name": "China",
-      "views": 300,
-      "share": 4.6
+      "views": 700,
+      "share": 9.5
     },
     {
       "name": "Belgium",
-      "views": 270,
-      "share": 4.2
+      "views": 600,
+      "share": 8.1
     },
     {
-      "name": "Finland",
-      "views": 200,
-      "share": 3.1
+      "name": "Brazil",
+      "views": 400,
+      "share": 5.4
+    },
+    {
+      "name": "China",
+      "views": 400,
+      "share": 5.4
+    },
+    {
+      "name": "United Kingdom",
+      "views": 300,
+      "share": 4.1
+    },
+    {
+      "name": "Sweden",
+      "views": 300,
+      "share": 4.1
     },
     {
       "name": "India",
-      "views": 180,
-      "share": 2.8
-    },
-    {
-      "name": "Netherlands",
-      "views": 150,
-      "share": 2.3
+      "views": 200,
+      "share": 2.7
     },
     {
       "name": "Colombia",
-      "views": 150,
-      "share": 2.3
+      "views": 200,
+      "share": 2.7
+    },
+    {
+      "name": "Switzerland",
+      "views": 100,
+      "share": 1.4
     },
     {
       "name": "France",
-      "views": 140,
-      "share": 2.2
+      "views": 100,
+      "share": 1.4
+    },
+    {
+      "name": "BO",
+      "views": 100,
+      "share": 1.4
+    },
+    {
+      "name": "Netherlands",
+      "views": 100,
+      "share": 1.4
+    },
+    {
+      "name": "Portugal",
+      "views": 100,
+      "share": 1.4
     },
     {
       "name": "Ecuador",
-      "views": 120,
-      "share": 1.9
-    },
-    {
-      "name": "Venezuela",
-      "views": 120,
-      "share": 1.9
-    },
-    {
-      "name": "Singapore",
-      "views": 120,
-      "share": 1.9
-    },
-    {
-      "name": "Ukraine",
-      "views": 110,
-      "share": 1.7
+      "views": 100,
+      "share": 1.4
     }
   ],
   "ai": {
@@ -3573,9 +3573,9 @@
   ],
   "feed_subscribers": {
     "date": "2026-12-29",
-    "aggregators": 339,
-    "others": 204,
-    "total": 543
+    "aggregators": 46,
+    "others": 93,
+    "total": 139
   },
   "delivery": {
     "cache": [
