@@ -1,4 +1,4 @@
-# Builds each pull request, deploys it as a preview on Cloudflare Pages, and
+# Builds each pull request opened by the repository's owner, deploys it as a preview on Cloudflare Pages, and
 # comments on the pull request with the preview link and screenshots.
 #
 # The preview is a separate Cloudflare Pages project; nothing here touches
@@ -29,6 +29,9 @@ env:
 
 jobs:
   preview:
+    # Only for pull requests opened by the repository's owner, so nobody else
+    # can cause deployments. Pull requests from anyone else skip this job.
+    if: github.event.pull_request.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +63,6 @@ jobs:
           path: _site/preview-screenshots
           if-no-files-found: ignore
 
-      # Secrets are not available to pull requests from forks, so those stop here.
       - name: Check for Cloudflare credentials
         id: cloudflare
         env:
