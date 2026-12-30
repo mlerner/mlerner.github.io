@@ -1,0 +1,217 @@
+{
+  "zone": "micahlerner.com",
+  "updated": "2026-12-30",
+  "year": {
+    "from": "2025-12-31",
+    "to": "2026-12-29",
+    "page_views": 274017,
+    "requests": 4563692,
+    "gigabytes": 58.4,
+    "cached_percent": 2
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "complete": true,
+      "page_views": 21729,
+      "requests": 327721,
+      "bytes": 5513246473,
+      "visitors": 22681
+    },
+    {
+      "month": "2026-02",
+      "complete": true,
+      "page_views": 18918,
+      "requests": 328348,
+      "bytes": 4606748418,
+      "visitors": 20842
+    },
+    {
+      "month": "2026-03",
+      "complete": true,
+      "page_views": 22183,
+      "requests": 390148,
+      "bytes": 6048974802,
+      "visitors": 25679
+    },
+    {
+      "month": "2026-04",
+      "complete": true,
+      "page_views": 20609,
+      "requests": 379716,
+      "bytes": 5348397971,
+      "visitors": 24527
+    },
+    {
+      "month": "2026-05",
+      "complete": true,
+      "page_views": 24253,
+      "requests": 339313,
+      "bytes": 4723915204,
+      "visitors": 24595
+    },
+    {
+      "month": "2026-06",
+      "complete": true,
+      "page_views": 25808,
+      "requests": 351039,
+      "bytes": 4937299928,
+      "visitors": 22924
+    },
+    {
+      "month": "2026-07",
+      "complete": true,
+      "page_views": 27262,
+      "requests": 413398,
+      "bytes": 4804181963,
+      "visitors": 28670
+    },
+    {
+      "month": "2026-08",
+      "complete": true,
+      "page_views": 20097,
+      "requests": 486850,
+      "bytes": 4117915771,
+      "visitors": 22052
+    },
+    {
+      "month": "2026-09",
+      "complete": true,
+      "page_views": 19544,
+      "requests": 372631,
+      "bytes": 4010253897,
+      "visitors": 24469
+    },
+    {
+      "month": "2026-10",
+      "complete": true,
+      "page_views": 23086,
+      "requests": 427156,
+      "bytes": 4867057552,
+      "visitors": 23716
+    },
+    {
+      "month": "2026-11",
+      "complete": true,
+      "page_views": 25171,
+      "requests": 399220,
+      "bytes": 4536682774,
+      "visitors": 25004
+    },
+    {
+      "month": "2026-12",
+      "complete": false,
+      "page_views": 24841,
+      "requests": 338592,
+      "bytes": 4684084022,
+      "visitors": 22876
+    }
+  ],
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "requests": 1626028,
+      "share": 35.6
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "requests": 447320,
+      "share": 9.8
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "requests": 296073,
+      "share": 6.5
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "requests": 229986,
+      "share": 5.0
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "requests": 226299,
+      "share": 5.0
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "requests": 168582,
+      "share": 3.7
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "requests": 164116,
+      "share": 3.6
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "requests": 130926,
+      "share": 2.9
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "requests": 121085,
+      "share": 2.7
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "requests": 108589,
+      "share": 2.4
+    }
+  ],
+  "top_pages": {
+    "days": 28,
+    "pages": [
+      {
+        "path": "/2022/07/24/automatic-reliability-testing-for-cluster-management-controllers.html",
+        "views": 500
+      },
+      {
+        "path": "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html",
+        "views": 470
+      },
+      {
+        "path": "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html",
+        "views": 430
+      },
+      {
+        "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
+        "views": 420
+      },
+      {
+        "path": "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention.html",
+        "views": 410
+      },
+      {
+        "path": "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html",
+        "views": 390
+      },
+      {
+        "path": "/2023/07/23/defcon-preventing-overload-with-graceful-feature-degradation.html",
+        "views": 390
+      },
+      {
+        "path": "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html",
+        "views": 380
+      },
+      {
+        "path": "/2023/03/28/ambry-linkedins-scalable-geo-distributed-object-store.html",
+        "views": 380
+      },
+      {
+        "path": "/2021/05/31/scaling-memcache-at-facebook.html",
+        "views": 370
+      }
+    ]
+  }
+}

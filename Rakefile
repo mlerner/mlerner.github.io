@@ -128,6 +128,11 @@ task :new_page, :title do |t, args|
 end
 
 
+desc 'Refresh Cloudflare traffic data for the stats page (needs CLOUDFLARE_API_TOKEN)'
+task :cloudflare do
+  ruby 'script/fetch_cloudflare.rb'
+end
+
 desc "Generate blog files"
 task :generate do
   Jekyll::Site.new(Jekyll.configuration({

@@ -51,6 +51,9 @@ title: "Stats"
   .stats-longest td.n { text-align: right; padding-left: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .stats-longest .when { color: var(--stat-muted); font-size: 1rem; }
 
+  .stats-bars.wide-names .row { grid-template-columns: 5.2rem 1fr; }
+  .stats-bars.country-names .row { grid-template-columns: 8.5rem 1fr; }
+
   @media (max-width: 760px) {
     .stats-block { width: 100%; }
     .stats-calendar { font-size: 0.8rem; }
@@ -164,4 +167,65 @@ title: "Stats"
       </table>
     </div>
   </section>
+
+  {% assign cf = site.data.cloudflare %}
+  {% if cf %}
+  <section>
+    <h2>Traffic</h2>
+    <p>
+      Measured by Cloudflare, which sits in front of this site, from
+      {{ cf.year.from | date: '%B %-d, %Y' }} to {{ cf.year.to | date: '%B %-d, %Y' }}.
+      These are counted at the network edge, so they include crawlers and feed
+      readers as well as people.
+    </p>
+    <div class="stats-block">
+      <div class="stats-tiles">
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=cf.year.page_views %}</div><div class="label">page views</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=cf.year.requests %}</div><div class="label">requests</div></div>
+        <div class="stats-tile"><div class="value">{{ cf.year.gigabytes }} GB</div><div class="label">served</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Page views per month</h2>
+    <div class="stats-block stats-bars wide-names">
+      {% for m in cf.months %}
+      <div class="row" title="{{ m.label }}: {{ m.page_views }} page views, {{ m.visitors }} unique visitors{% unless m.complete %} (month in progress){% endunless %}">
+        <span class="name">{{ m.label }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ m.page_views_pct }}%"></span><span class="num">{% include stats_number.html n=m.page_views %}{% unless m.complete %}*{% endunless %}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="stats-note">* Month still in progress.</p>
+  </section>
+
+  <section>
+    <h2>Most read posts</h2>
+    <div class="stats-block">
+      <p class="stats-note" style="width: 100%">Page views over the {{ cf.top_pages.days }} days before {{ cf.updated | date: '%B %-d, %Y' }}, sampled.</p>
+      <table class="stats-longest">
+        {% for p in cf.top_pages.pages %}
+        <tr>
+          <td><a href="{{ p.path }}">{{ p.title }}</a></td>
+          <td class="n">{% include stats_number.html n=p.views %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where requests come from</h2>
+    <div class="stats-block stats-bars country-names">
+      {% for c in cf.countries %}
+      <div class="row" title="{{ c.name }}: {{ c.requests }} requests ({{ c.share }}%)">
+        <span class="name">{{ c.name }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ c.requests_pct }}%"></span><span class="num">{{ c.share }}%</span></span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="stats-note">Share of all requests over the same year.</p>
+  </section>
+  {% endif %}
 </article>
