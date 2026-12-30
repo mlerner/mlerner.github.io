@@ -100,11 +100,10 @@ title: "Stats"
 </style>
 
 <article class="stats">
-  <section>
-    <header>
-      <a href="/"><h3>micahlerner.com</h3></a>
-    </header>
-  </section>
+  <nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/stats.html" aria-current="page">Stats</a>
+  </nav>
   <h1>Stats</h1>
 
   {% assign cf = site.data.cloudflare %}
@@ -113,8 +112,7 @@ title: "Stats"
     <p>
       Who visits this site, counted by Cloudflare, which sits in front of it.
       Covers {{ cf.from | date: '%b %-d, %Y' }} to {{ cf.to | date: '%b %-d, %Y' }} (UTC),
-      last updated {{ cf.updated | date: '%b %-d, %Y' }}. Cloudflare samples its
-      detailed logs, so small numbers are rounded.
+      last updated {{ cf.updated | date: '%b %-d, %Y' }}.
       See <a href="#method">how it's counted</a>.
     </p>
     <nav class="stats-nav">
@@ -190,13 +188,14 @@ title: "Stats"
         <thead><tr><th></th><th>Views</th></tr></thead>
         <tbody>
           {% for p in cf.writing %}
-          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          <tr><td>{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
   </section>
 
+  {% unless cf.all_time.same_as_recent %}
   <section>
     <h2>Most read writing, all time</h2>
     <div class="stats-block">
@@ -204,7 +203,7 @@ title: "Stats"
         <thead><tr><th></th><th>Views</th></tr></thead>
         <tbody>
           {% for p in cf.all_time.top %}
-          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          <tr><td>{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -216,6 +215,7 @@ title: "Stats"
       </p>
     </div>
   </section>
+  {% endunless %}
 
   <section>
     <h2 id="referrers">Where readers come from, last {{ cf.detail.days }} days</h2>
@@ -242,7 +242,7 @@ title: "Stats"
         <thead><tr><th>Page</th><th>Fetches</th></tr></thead>
         <tbody>
           {% for p in cf.ai.pages %}
-          <tr><td class="path"><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.fetches %}</td></tr>
+          <tr><td class="path">{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.fetches %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -453,8 +453,10 @@ title: "Stats"
     <h2 id="method">How it's counted</h2>
     <p>
       Every request to this site goes through Cloudflare, which keeps daily
-      totals for a year and a sampled log of individual requests for about a
-      month. A script reads both through Cloudflare's analytics API and saves
+      totals for a year and a log of individual requests for about a month.
+      Asked for a long period at once, that log is sampled and the counts
+      come back rounded; asked for a day at a time it is complete, so that
+      is how it is read here. A script reads both through Cloudflare's analytics API and saves
       a summary that this page is built from, so the page is only as fresh
       as the last time the script ran. Nothing is measured in your browser
       for it.

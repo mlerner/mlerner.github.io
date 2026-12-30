@@ -1,0 +1,123 @@
+# Builds each pull request opened by the repository's owner, deploys it as a preview on Cloudflare Pages, and
+# comments on the pull request with the preview link and screenshots.
+#
+# The preview is a separate Cloudflare Pages project; nothing here touches
+# gh-pages or the live site.
+#
+# Needs two repository secrets:
+#   CLOUDFLARE_API_TOKEN   a token with Account > Cloudflare Pages > Edit
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account to deploy to
+# Without them the site is still built and screenshotted (the screenshots are
+# attached to the workflow run), but nothing is deployed.
+
+name: Preview
+
+on:
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: micahlerner-preview
+
+jobs:
+  preview:
+    # Only for pull requests opened by the repository's owner, so nobody else
+    # can cause deployments. Pull requests from anyone else skip this job.
+    if: github.event.pull_request.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          # Gemfile.lock pins a nokogiri that needs Ruby older than 3.2.
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build
+        env:
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bundle exec jekyll build
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Take screenshots
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/tools" playwright@1
+          export NODE_PATH="$RUNNER_TEMP/tools/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 4000 --directory _site >/dev/null 2>&1 &
+          sleep 2
+          node script/preview_screenshots.js http://localhost:4000 _site/preview-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: _site/preview-screenshots
+          if-no-files-found: ignore
+
+      - name: Check for Cloudflare credentials
+        id: cloudflare
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Cloudflare secrets are not set, so no preview was deployed."
+          fi
+      - name: Create the preview project if it does not exist
+        if: steps.cloudflare.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        continue-on-error: true
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.PROJECT }} --production-branch=production
+      - name: Deploy the preview
+        if: steps.cloudflare.outputs.ready == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=${{ env.PROJECT }} --branch=pr-${{ github.event.pull_request.number }} --commit-dirty=true
+
+      - name: Comment on the pull request
+        if: steps.cloudflare.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          marker='<!-- site-preview -->'
+          {
+            echo "$marker"
+            echo "### Preview"
+            echo
+            echo "Built from ${SHA:0:7}: **$URL**"
+            echo
+            echo "| Home | Stats | Newest post |"
+            echo "|---|---|---|"
+            echo "| ![Home]($URL/preview-screenshots/home.png) | ![Stats]($URL/preview-screenshots/stats.png) | ![Newest post]($URL/preview-screenshots/post.png) |"
+            echo
+            echo "| Home, phone | Stats, phone |"
+            echo "|---|---|"
+            echo "| <img src=\"$URL/preview-screenshots/home-phone.png\" width=\"260\"> | <img src=\"$URL/preview-screenshots/stats-phone.png\" width=\"260\"> |"
+          } > "$RUNNER_TEMP/comment.md"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@"$RUNNER_TEMP/comment.md" --jq .html_url
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/comment.md" --jq .html_url
+          fi

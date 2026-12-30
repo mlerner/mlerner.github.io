@@ -1,6 +1,9 @@
 author: 'Micah'
 title: "www.micahlerner.com"
 url: "http://www.micahlerner.com"
+# Post dates are written in Pacific time; without this a build on a machine in
+# another zone (CI, previews) moves late-evening posts to the next day's URL.
+timezone: America/Los_Angeles
 repository: "mlerner/mlerner.github.io"
 plugins:
   - jekyll-feed
