@@ -1,7 +1,5 @@
 
-## What is the research?
-
-## What are the paper's contributions?
+## What is the research and why does it matter?
 
 ## How does the system work?
 
