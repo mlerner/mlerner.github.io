@@ -3019,10 +3019,10 @@
     },
     {
       "date": "2026-12-12",
-      "humans": 121,
-      "suspicious": 139,
-      "bots": 298,
-      "feeds": 6361,
+      "humans": 100,
+      "suspicious": 140,
+      "bots": 350,
+      "feeds": 6230,
       "grain": 1
     },
     {
@@ -3165,27 +3165,27 @@
   "writing": [
     {
       "path": "/2024/01/23/xfaas-hyperscale-and-low-cost-serverless-functions-at-meta.html",
-      "views": 169
-    },
-    {
-      "path": "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html",
-      "views": 134
+      "views": 183
     },
     {
       "path": "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention.html",
-      "views": 131
+      "views": 137
+    },
+    {
+      "path": "/2024/01/30/gemini-fast-failure-recovery-in-distributed-training-with-in-memory-checkpoints.html",
+      "views": 132
     },
     {
       "path": "/2025/01/03/resiliency-at-scale-managing-googles-tpuv4-machine-learning-supercomputer.html",
-      "views": 131
+      "views": 130
     },
     {
       "path": "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html",
-      "views": 125
+      "views": 123
     },
     {
       "path": "/2024/03/28/servicerouter-hyperscale-and-minimal-cost-service-mesh-at-meta.html",
-      "views": 124
+      "views": 123
     },
     {
       "path": "/2023/07/23/defcon-preventing-overload-with-graceful-feature-degradation.html",
@@ -3193,35 +3193,35 @@
     },
     {
       "path": "/2021/06/12/foundationdb-a-distributed-unbundled-transactional-key-value-store.html",
-      "views": 119
+      "views": 117
     },
     {
       "path": "/2023/06/29/towards-an-adaptable-systems-architecture-for-memory-tiering-at-warehouse-scale.html",
-      "views": 111
+      "views": 110
     },
     {
       "path": "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls.html",
       "views": 106
     },
     {
-      "path": "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html",
-      "views": 102
-    },
-    {
       "path": "/2021/08/29/a-linux-kernel-implementation-of-the-homa-transport-protocol.html",
       "views": 100
     },
     {
+      "path": "/2024/01/02/blueprint-a-toolchain-for-highly-reconfigurable-microservice-applications.html",
+      "views": 99
+    },
+    {
+      "path": "/2022/07/11/metastable-failures-in-the-wild.html",
+      "views": 94
+    },
+    {
       "path": "/2023/12/27/2023-and-looking-forward-to-2024.html",
-      "views": 97
+      "views": 94
     },
     {
       "path": "/2022/10/31/design-and-evaluation-of-ipfs-a-storage-layer-for-the-decentralized-web.html",
-      "views": 93
-    },
-    {
-      "path": "/2020/03/22/understanding-googles-file-system.html",
-      "views": 91
+      "views": 92
     }
   ],
   "all_time": {
@@ -3289,23 +3289,23 @@
   "pages": [
     {
       "path": "/",
-      "views": 1931
+      "views": 1913
     },
     {
       "path": "/fragments/Bug-Bounty-Hunting",
       "views": 75
     },
     {
+      "path": "/fragments/CTFs",
+      "views": 73
+    },
+    {
       "path": "/fragments/drovorub-and-fancy-bear",
-      "views": 74
+      "views": 72
     },
     {
       "path": "/fragments/RE",
-      "views": 69
-    },
-    {
-      "path": "/fragments/CTFs",
-      "views": 64
+      "views": 68
     },
     {
       "path": "/yearly/review/2020/03/01/looking-ahead-in-2020.html",
@@ -3313,18 +3313,18 @@
     },
     {
       "path": "/fragments/thoughts-on-reviewing-books",
-      "views": 53
+      "views": 52
     },
     {
       "path": "/post/2019/01/12/NewBlog.html",
-      "views": 40
+      "views": 37
+    },
+    {
+      "path": "/2024/03/03/a-cloud-scale-characterization-of-remote-procedure-calls",
+      "views": 1
     },
     {
       "path": "/OSDI+%2B+Usenix+ATC+2023/Papers+to+Read",
-      "views": 4
-    },
-    {
-      "path": "/2024/01/11/efficient-memory-management-for-large-language-model-serving-with-pagedattention",
       "views": 1
     }
   ],
@@ -3338,11 +3338,11 @@
       "views": 44
     },
     {
-      "name": "Hacker News",
-      "views": 27
+      "name": "tl.sunshineclinic.org",
+      "views": 34
     },
     {
-      "name": "tl.sunshineclinic.org",
+      "name": "Hacker News",
       "views": 25
     },
     {
@@ -3386,50 +3386,50 @@
       "views": 1
     },
     {
-      "name": "lowendtalk.com",
+      "name": "serpcraft.online",
       "views": 1
     }
   ],
   "countries": [
     {
       "name": "United States",
-      "views": 1918,
-      "share": 30.0
+      "views": 1914,
+      "share": 30.1
     },
     {
       "name": "United Kingdom",
-      "views": 551,
+      "views": 547,
       "share": 8.6
     },
     {
       "name": "Germany",
-      "views": 413,
-      "share": 6.5
+      "views": 405,
+      "share": 6.4
     },
     {
       "name": "Brazil",
-      "views": 343,
-      "share": 5.4
+      "views": 354,
+      "share": 5.6
     },
     {
       "name": "China",
-      "views": 294,
-      "share": 4.6
+      "views": 286,
+      "share": 4.5
     },
     {
       "name": "Belgium",
-      "views": 246,
-      "share": 3.9
+      "views": 236,
+      "share": 3.7
     },
     {
       "name": "Colombia",
-      "views": 200,
-      "share": 3.1
+      "views": 193,
+      "share": 3.0
     },
     {
       "name": "India",
       "views": 169,
-      "share": 2.6
+      "share": 2.7
     },
     {
       "name": "Netherlands",
@@ -3437,33 +3437,33 @@
       "share": 2.6
     },
     {
-      "name": "France",
+      "name": "Argentina",
       "views": 135,
       "share": 2.1
     },
     {
-      "name": "Ukraine",
-      "views": 134,
+      "name": "France",
+      "views": 132,
       "share": 2.1
     },
     {
-      "name": "Argentina",
-      "views": 127,
-      "share": 2.0
+      "name": "Ukraine",
+      "views": 132,
+      "share": 2.1
     },
     {
       "name": "Ecuador",
-      "views": 125,
-      "share": 2.0
+      "views": 122,
+      "share": 1.9
     },
     {
       "name": "Singapore",
-      "views": 103,
+      "views": 101,
       "share": 1.6
     },
     {
-      "name": "Venezuela",
-      "views": 87,
+      "name": "Mexico",
+      "views": 88,
       "share": 1.4
     }
   ],
@@ -3471,7 +3471,7 @@
     "pages": [
       {
         "path": "/",
-        "fetches": 61
+        "fetches": 56
       },
       {
         "path": "/assets/pdf/adaptable.pdf",
@@ -3479,7 +3479,7 @@
       },
       {
         "path": "/2021/05/31/scaling-memcache-at-facebook.html",
-        "fetches": 49
+        "fetches": 45
       },
       {
         "path": "/2023/06/06/telamalloc-efficient-on-chip-memory-allocation-for-production-machine-learning-accelerators.html",
@@ -3487,7 +3487,7 @@
       },
       {
         "path": "/robots.txt",
-        "fetches": 23
+        "fetches": 22
       },
       {
         "path": "/2020/03/22/understanding-googles-file-system.html",
@@ -3522,22 +3522,22 @@
         "fetches": 10
       },
       {
-        "path": "/distributed/systems/2020/03/22/understanding-googles-file-system.html",
+        "path": "/config.json",
         "fetches": 10
       },
       {
-        "path": "/assets/papers/druid.pdf",
-        "fetches": 7
+        "path": "/distributed/systems/2020/03/22/understanding-googles-file-system.html",
+        "fetches": 10
       }
     ],
     "assistants": [
       {
         "name": "Claude",
-        "fetches": 248
+        "fetches": 241
       },
       {
         "name": "ChatGPT",
-        "fetches": 185
+        "fetches": 163
       },
       {
         "name": "OpenCode",
@@ -3557,20 +3557,20 @@
     {
       "name": "Incomplete browser user agent",
       "kind": null,
-      "requests": 25128,
-      "share": 28.5
+      "requests": 25104,
+      "share": 28.4
     },
     {
       "name": "meta-webindexer",
       "kind": "AI crawler",
-      "requests": 13526,
-      "share": 15.3
+      "requests": 13711,
+      "share": 15.5
     },
     {
       "name": "No user agent",
       "kind": null,
       "requests": 11513,
-      "share": 13.1
+      "share": 13.0
     },
     {
       "name": "curl",
@@ -3581,37 +3581,37 @@
     {
       "name": "mwmbl-crawler",
       "kind": null,
-      "requests": 3410,
-      "share": 3.9
+      "requests": 3400,
+      "share": 3.8
     },
     {
       "name": "Bytespider",
       "kind": "AI crawler",
-      "requests": 3077,
+      "requests": 3075,
       "share": 3.5
     },
     {
       "name": "Googlebot",
       "kind": null,
-      "requests": 894,
-      "share": 1.0
-    },
-    {
-      "name": "com.apple.WebKit.Networking",
-      "kind": null,
-      "requests": 838,
+      "requests": 908,
       "share": 1.0
     },
     {
       "name": "OAI-SearchBot",
       "kind": "AI crawler",
-      "requests": 836,
-      "share": 0.9
+      "requests": 854,
+      "share": 1.0
+    },
+    {
+      "name": "com.apple.WebKit.Networking",
+      "kind": null,
+      "requests": 842,
+      "share": 1.0
     },
     {
       "name": "KeenableBot",
       "kind": null,
-      "requests": 676,
+      "requests": 673,
       "share": 0.8
     },
     {
@@ -3623,13 +3623,13 @@
     {
       "name": "NetworkingExtension",
       "kind": null,
-      "requests": 547,
+      "requests": 543,
       "share": 0.6
     },
     {
       "name": "multimodal-image-fetch",
       "kind": null,
-      "requests": 510,
+      "requests": 508,
       "share": 0.6
     },
     {
@@ -3641,7 +3641,7 @@
     {
       "name": "Amazonbot",
       "kind": "AI crawler",
-      "requests": 446,
+      "requests": 449,
       "share": 0.5
     }
   ],
@@ -3655,64 +3655,64 @@
     "cache": [
       {
         "name": "Not cached",
-        "requests": 276004,
-        "share": 78.3
+        "requests": 275814,
+        "share": 78.2
       },
       {
         "name": "Not cacheable",
-        "requests": 27405,
+        "requests": 27377,
         "share": 7.8
       },
       {
         "name": "Miss",
-        "requests": 21954,
-        "share": 6.2
+        "requests": 22127,
+        "share": 6.3
       },
       {
         "name": "Hit, after a recheck",
-        "requests": 15379,
+        "requests": 15373,
         "share": 4.4
       },
       {
         "name": "Expired",
-        "requests": 7921,
+        "requests": 7906,
         "share": 2.2
       },
       {
         "name": "Hit",
-        "requests": 4023,
+        "requests": 4038,
         "share": 1.1
       }
     ],
     "file_types": [
       {
         "name": "Feeds",
-        "megabytes": 1931,
-        "share": 40.0
+        "megabytes": 1928,
+        "share": 39.9
       },
       {
         "name": "Images",
-        "megabytes": 1363,
-        "share": 28.3
+        "megabytes": 1394,
+        "share": 28.8
       },
       {
         "name": "PDFs",
-        "megabytes": 923,
-        "share": 19.1
+        "megabytes": 907,
+        "share": 18.7
       },
       {
         "name": "Pages",
-        "megabytes": 373,
+        "megabytes": 374,
         "share": 7.7
       },
       {
-        "name": "Other",
+        "name": "Fonts",
         "megabytes": 114,
         "share": 2.4
       },
       {
-        "name": "Fonts",
-        "megabytes": 113,
+        "name": "Other",
+        "megabytes": 114,
         "share": 2.4
       },
       {
