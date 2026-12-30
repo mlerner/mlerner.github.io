@@ -1,4 +1,5 @@
-// Takes the screenshots shown on a pull request's preview comment.
+// Takes the screenshots shown on a pull request's preview comment, and fails if
+// a page has script errors, missing files or dead links to the site's own pages.
 //
 //   node script/preview_screenshots.js <site-url> <output-dir>
 //
@@ -28,6 +29,7 @@ const shots = [
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const failures = [];
+  const checked = new Set();
 
   for (const shot of shots) {
     const page = await browser.newPage({ viewport: shot.viewport });
@@ -48,6 +50,17 @@ const shots = [
     }
     await page.goto(site + target, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
+
+    // Every link to another page of this site has to lead somewhere.
+    const links = await page.$$eval("a[href]", (anchors) => anchors.map((a) => a.href.split("#")[0]));
+    for (const link of new Set(links.filter((l) => l.startsWith(site)))) {
+      if (checked.has(link)) continue;
+      checked.add(link);
+      let response = await page.request.get(link);
+      // GitHub Pages serves /name from name.html; the local server does not.
+      if (response.status() === 404) response = await page.request.get(link + ".html");
+      if (response.status() >= 400) failures.push(`${shot.name}: dead link ${link} (${response.status()})`);
+    }
 
     const file = path.join(out, shot.name + ".png");
     if (shot.height) {

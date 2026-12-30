@@ -189,7 +189,7 @@ title: "Stats"
         <thead><tr><th></th><th>Views</th></tr></thead>
         <tbody>
           {% for p in cf.writing %}
-          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          <tr><td>{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -203,7 +203,7 @@ title: "Stats"
         <thead><tr><th></th><th>Views</th></tr></thead>
         <tbody>
           {% for p in cf.all_time.top %}
-          <tr><td><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
+          <tr><td>{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.views %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -241,7 +241,7 @@ title: "Stats"
         <thead><tr><th>Page</th><th>Fetches</th></tr></thead>
         <tbody>
           {% for p in cf.ai.pages %}
-          <tr><td class="path"><a href="{{ p.path }}">{{ p.title }}</a></td><td class="n">{% include stats_number.html n=p.fetches %}</td></tr>
+          <tr><td class="path">{% if p.exists %}<a href="{{ p.path }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td class="n">{% include stats_number.html n=p.fetches %}</td></tr>
           {% endfor %}
         </tbody>
       </table>

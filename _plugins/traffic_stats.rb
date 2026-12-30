@@ -39,12 +39,17 @@ module Jekyll
       }
 
       titles = site.posts.docs.to_h { |p| [p.url, p.data['title']] }
-      label = ->(row) { row['title'] = titles[row['path']] || title_from(row['path']) }
+      # Crawlers also ask for posts that were never published; those get a name
+      # but no link.
+      label = lambda do |row|
+        row['title'] = titles[row['path']] || title_from(row['path'])
+        row['exists'] = titles.key?(row['path'])
+      end
       (traffic['writing'] || []).each(&label)
       (traffic.dig('ai', 'pages') || []).each(&label)
       all_time = traffic['all_time'] || {}
       all_time['top'] = (all_time['paths'] || {}).sort_by { |path, views| [-views, path] }.first(15).map do |path, views|
-        { 'path' => path, 'views' => views, 'title' => titles[path] || title_from(path) }
+        { 'path' => path, 'views' => views, 'title' => titles[path] || title_from(path), 'exists' => titles.key?(path) }
       end
     end
 
