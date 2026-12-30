@@ -1,0 +1,167 @@
+---
+layout: default
+title: "Stats"
+---
+{% assign stats = site.data.stats %}
+<style>
+  .stats { --stat-ink: #a00000; --stat-muted: #6b6b63; --stat-rule: #dcdccf; }
+  .stats-block { width: 55%; }
+  .stats-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1.4rem 1.6rem;
+    margin: 1.4rem 0 0.6rem;
+  }
+  .stats-tile .value { font-size: 2.4rem; line-height: 1.1; }
+  .stats-tile .label { font-size: 1.05rem; color: var(--stat-muted); }
+  .stats-note { font-size: 1.1rem; color: var(--stat-muted); }
+
+  .stats-bars { margin: 1rem 0; font-size: 1.15rem; }
+  .stats-bars .row {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 3px 0;
+  }
+  .stats-bars .name { color: var(--stat-muted); text-align: right; }
+  .stats-bars .track { display: flex; align-items: center; gap: 0.5rem; padding-right: 4.5rem; }
+  .stats-bars .bar {
+    flex: 0 0 auto;
+    height: 0.9rem;
+    min-width: 2px;
+    background: var(--stat-ink);
+    border-radius: 0 4px 4px 0;
+  }
+  .stats-bars .row:hover .bar { background: #6e0000; }
+  .stats-bars .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .stats-calendar { border-collapse: separate; border-spacing: 2px; font-size: 1rem; margin: 1rem 0; width: 100%; table-layout: fixed; }
+  .stats-calendar th { font-weight: 400; color: var(--stat-muted); text-align: center; padding: 0 0 2px; }
+  .stats-calendar th[scope="row"] { text-align: right; padding-right: 0.5rem; width: 3.2rem; }
+  .stats-calendar td { text-align: center; height: 2rem; border-radius: 3px; font-variant-numeric: tabular-nums; }
+  .stats-calendar .l0 { background: #f1f1e6; color: transparent; }
+  .stats-calendar .l1 { background: #f0cfc4; color: #111; }
+  .stats-calendar .l2 { background: #dc9c8c; color: #111; }
+  .stats-calendar .l3 { background: #c0564a; color: #fff; }
+  .stats-calendar .l4 { background: #a00000; color: #fff; }
+
+  .stats-longest { font-size: 1.2rem; border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  .stats-longest td { padding: 0.35rem 0; border-top: 1px solid var(--stat-rule); vertical-align: top; }
+  .stats-longest td.n { text-align: right; padding-left: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stats-longest .when { color: var(--stat-muted); font-size: 1rem; }
+
+  @media (max-width: 760px) {
+    .stats-block { width: 100%; }
+    .stats-calendar { font-size: 0.8rem; }
+    .stats-calendar th[scope="row"] { width: 2.6rem; }
+  }
+</style>
+
+<article class="stats">
+  <section>
+    <header>
+      <a href="/"><h3>micahlerner.com</h3></a>
+    </header>
+  </section>
+  <h1>Stats</h1>
+
+  <section>
+    <p>
+      Numbers about the writing on this site, recomputed every time it is
+      built. Covers {{ stats.first_date | date: '%B %Y' }} through
+      {{ stats.last_date | date: '%B %Y' }}.
+    </p>
+
+    <div class="stats-block">
+      <div class="stats-tiles">
+        <div class="stats-tile"><div class="value">{{ stats.posts }}</div><div class="label">posts</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.words %}</div><div class="label">words</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.average_words %}</div><div class="label">words per post, on average</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.reading_hours }}</div><div class="label">hours to read it all</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.links %}</div><div class="label">links</div></div>
+        <div class="stats-tile"><div class="value">{% include stats_number.html n=stats.sidenotes %}</div><div class="label">sidenotes</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.hn }}</div><div class="label">posts discussed on Hacker News</div></div>
+        <div class="stats-tile"><div class="value">{{ stats.streak.weeks }}</div><div class="label">weeks in a row, longest streak</div></div>
+      </div>
+      <p class="stats-note">
+        The median post is {% include stats_number.html n=stats.median_words %} words.
+        The longest weekly streak ran from {{ stats.streak.from | date: '%B %-d, %Y' }}
+        to {{ stats.streak.to | date: '%B %-d, %Y' }}. Reading time assumes 250
+        words per minute. The {{ stats.fragments }} fragments are not counted here.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Posts per year</h2>
+    <div class="stats-block stats-bars">
+      {% for y in stats.years %}
+      <div class="row" title="{{ y.year }}: {{ y.posts }} posts">
+        <span class="name">{{ y.year }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ y.posts_pct }}%"></span><span class="num">{{ y.posts }}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Words per year</h2>
+    <div class="stats-block stats-bars">
+      {% for y in stats.years %}
+      <div class="row" title="{{ y.year }}: {{ y.words }} words, {{ y.average_words }} per post">
+        <span class="name">{{ y.year }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ y.words_pct }}%"></span><span class="num">{% include stats_number.html n=y.words %}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Posts by month</h2>
+    <div class="stats-block">
+      <table class="stats-calendar">
+        <thead>
+          <tr>
+            <th></th>
+            {% for m in stats.months %}<th scope="col">{{ m | slice: 0 }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in stats.calendar %}
+          <tr>
+            <th scope="row">{{ row.year }}</th>
+            {% for c in row.cells %}<td class="l{{ c.level }}" title="{{ c.month }} {{ row.year }}: {{ c.count }} {% if c.count == 1 %}post{% else %}posts{% endif %}">{{ c.count }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Day of the week published</h2>
+    <div class="stats-block stats-bars">
+      {% for d in stats.weekdays %}
+      <div class="row" title="{{ d.name }}: {{ d.posts }} posts">
+        <span class="name">{{ d.name }}</span>
+        <span class="track"><span class="bar" style="flex-basis: {{ d.posts_pct }}%"></span><span class="num">{{ d.posts }}</span></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Longest posts</h2>
+    <div class="stats-block">
+      <table class="stats-longest">
+        {% for p in stats.longest %}
+        <tr>
+          <td><a href="{{ p.url }}">{{ p.title }}</a> <span class="when">{{ p.date | date: '%b %Y' }}</span></td>
+          <td class="n">{% include stats_number.html n=p.words %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+</article>
