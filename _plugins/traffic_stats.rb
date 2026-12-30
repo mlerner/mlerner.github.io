@@ -30,9 +30,16 @@ module Jekyll
       traffic['to'] = daily.last['date']
       traffic['summary'] = summary(kinds)
       traffic['bots_per_human'] = ratio(kinds)
+      # The five visitor charts share one time axis so they can be read against
+      # each other: the days there is detail for. Totals go back further, and
+      # get their own pair of charts for as long as they do.
+      recent = daily.select { |d| d['date'] >= kinds.first['date'] }
+      traffic['longer'] = daily.size > recent.size
       traffic['charts'] = {
-        'page_views' => chart(daily, 'page_views', '#6b6b63', 'page views'),
-        'visitors' => chart(daily, 'visitors', '#6b6b63', 'visitors'),
+        'page_views' => chart(recent, 'page_views', '#6b6b63', 'page views'),
+        'visitors' => chart(recent, 'visitors', '#6b6b63', 'visitors'),
+        'all_page_views' => chart(daily, 'page_views', '#6b6b63', 'page views'),
+        'all_visitors' => chart(daily, 'visitors', '#6b6b63', 'visitors'),
         'humans' => chart(kinds, 'humans', '#257de0', 'page views'),
         'feeds' => chart(kinds, 'feeds', '#f47230', 'fetches'),
         'bots' => chart(kinds, 'all_bots', '#00b894', 'page views')

@@ -115,6 +115,10 @@ title: "Stats"
       last updated {{ cf.updated | date: '%b %-d, %Y' }}.
       See <a href="#method">how it's counted</a>.
     </p>
+    <p>
+      The idea for this page, and a good deal of its shape, comes from
+      <a href="https://brandur.org/stats">Brandur Leach's stats page</a>.
+    </p>
     <nav class="stats-nav">
       <a href="#visitors">Visitors</a>
       <a href="#writing">Writing</a>
@@ -174,12 +178,33 @@ title: "Stats"
     </div>
     <div class="stats-block">
       <p class="stats-note" style="width: 100%">
-        Cloudflare keeps a year of daily totals but only about a month of the
-        detail needed to tell humans from bots, so the last three charts start
-        on {{ cf.kinds.first.date | date: '%B %-d, %Y' }} and grow from there.
+        All five charts cover the same days, starting on
+        {{ cf.kinds.first.date | date: '%B %-d, %Y' }}: Cloudflare only keeps
+        about a month of the detail needed to tell humans from bots, and the
+        record grows from there.
       </p>
     </div>
   </section>
+
+  {% if cf.longer %}
+  <section>
+    <h2 id="year">The longer view</h2>
+    <div class="stats-block">
+      <p>
+        Totals for every kind of visitor go back further, to
+        {{ cf.from | date: '%B %-d, %Y' }}.
+      </p>
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #6b6b63"></span>Page views <span class="what">· by all visitors, a day</span></p>
+      {{ cf.charts.all_page_views }}
+    </div>
+    <div class="stats-figure">
+      <p class="caption"><span class="key" style="background: #6b6b63"></span>Visitors <span class="what">· unique addresses a day, people and bots alike</span></p>
+      {{ cf.charts.all_visitors }}
+    </div>
+  </section>
+  {% endif %}
 
   <section>
     <h2 id="writing">Most read writing, last {{ cf.detail.days }} days</h2>
