@@ -2923,213 +2923,243 @@
   "kinds": [
     {
       "date": "2026-11-30",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6060
+      "humans": 130,
+      "suspicious": 120,
+      "bots": 780,
+      "feeds": 6060,
+      "grain": 10
     },
     {
       "date": "2026-12-01",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6500
+      "humans": 270,
+      "suspicious": 100,
+      "bots": 1080,
+      "feeds": 6500,
+      "grain": 10
     },
     {
       "date": "2026-12-02",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6330
+      "humans": 170,
+      "suspicious": 240,
+      "bots": 1300,
+      "feeds": 6330,
+      "grain": 10
     },
     {
       "date": "2026-12-03",
-      "humans": 0,
-      "suspicious": 1000,
-      "bots": 2000,
-      "feeds": 5510
+      "humans": 80,
+      "suspicious": 150,
+      "bots": 540,
+      "feeds": 5510,
+      "grain": 10
     },
     {
       "date": "2026-12-04",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 5730
+      "humans": 170,
+      "suspicious": 90,
+      "bots": 500,
+      "feeds": 5730,
+      "grain": 10
     },
     {
       "date": "2026-12-05",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 2000,
-      "feeds": 6090
+      "humans": 210,
+      "suspicious": 60,
+      "bots": 460,
+      "feeds": 6090,
+      "grain": 10
     },
     {
       "date": "2026-12-06",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6040
+      "humans": 220,
+      "suspicious": 80,
+      "bots": 550,
+      "feeds": 6040,
+      "grain": 10
     },
     {
       "date": "2026-12-07",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6240
+      "humans": 140,
+      "suspicious": 90,
+      "bots": 430,
+      "feeds": 6240,
+      "grain": 10
     },
     {
       "date": "2026-12-08",
-      "humans": 2000,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 5870
+      "humans": 190,
+      "suspicious": 110,
+      "bots": 500,
+      "feeds": 5870,
+      "grain": 10
     },
     {
       "date": "2026-12-09",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6670
+      "humans": 140,
+      "suspicious": 30,
+      "bots": 280,
+      "feeds": 6670,
+      "grain": 10
     },
     {
       "date": "2026-12-10",
-      "humans": 1000,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6250
+      "humans": 490,
+      "suspicious": 60,
+      "bots": 460,
+      "feeds": 6250,
+      "grain": 10
     },
     {
       "date": "2026-12-11",
-      "humans": 0,
-      "suspicious": 1000,
-      "bots": 0,
-      "feeds": 6440
+      "humans": 170,
+      "suspicious": 400,
+      "bots": 380,
+      "feeds": 6440,
+      "grain": 10
     },
     {
       "date": "2026-12-12",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6230
+      "humans": 100,
+      "suspicious": 140,
+      "bots": 350,
+      "feeds": 6230,
+      "grain": 10
     },
     {
       "date": "2026-12-13",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 5940
+      "humans": 320,
+      "suspicious": 270,
+      "bots": 530,
+      "feeds": 5940,
+      "grain": 10
     },
     {
       "date": "2026-12-14",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 5800
+      "humans": 260,
+      "suspicious": 140,
+      "bots": 460,
+      "feeds": 5800,
+      "grain": 10
     },
     {
       "date": "2026-12-15",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6480
+      "humans": 180,
+      "suspicious": 180,
+      "bots": 320,
+      "feeds": 6480,
+      "grain": 10
     },
     {
       "date": "2026-12-16",
-      "humans": 1000,
-      "suspicious": 1000,
-      "bots": 1000,
-      "feeds": 5830
+      "humans": 190,
+      "suspicious": 110,
+      "bots": 530,
+      "feeds": 5830,
+      "grain": 10
     },
     {
       "date": "2026-12-17",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6130
+      "humans": 170,
+      "suspicious": 90,
+      "bots": 450,
+      "feeds": 6130,
+      "grain": 10
     },
     {
       "date": "2026-12-18",
-      "humans": 1000,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6160
+      "humans": 360,
+      "suspicious": 110,
+      "bots": 550,
+      "feeds": 6160,
+      "grain": 10
     },
     {
       "date": "2026-12-19",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 5930
+      "humans": 200,
+      "suspicious": 90,
+      "bots": 540,
+      "feeds": 5930,
+      "grain": 10
     },
     {
       "date": "2026-12-20",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6230
+      "humans": 290,
+      "suspicious": 130,
+      "bots": 450,
+      "feeds": 6230,
+      "grain": 10
     },
     {
       "date": "2026-12-21",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 7160
+      "humans": 220,
+      "suspicious": 240,
+      "bots": 530,
+      "feeds": 7160,
+      "grain": 10
     },
     {
       "date": "2026-12-22",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 2000,
-      "feeds": 6590
+      "humans": 240,
+      "suspicious": 340,
+      "bots": 530,
+      "feeds": 6590,
+      "grain": 10
     },
     {
       "date": "2026-12-23",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6860
+      "humans": 260,
+      "suspicious": 110,
+      "bots": 220,
+      "feeds": 6860,
+      "grain": 10
     },
     {
       "date": "2026-12-24",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6560
+      "humans": 90,
+      "suspicious": 160,
+      "bots": 400,
+      "feeds": 6560,
+      "grain": 10
     },
     {
       "date": "2026-12-25",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 6500
+      "humans": 440,
+      "suspicious": 180,
+      "bots": 810,
+      "feeds": 6500,
+      "grain": 10
     },
     {
       "date": "2026-12-26",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6970
+      "humans": 190,
+      "suspicious": 150,
+      "bots": 320,
+      "feeds": 6970,
+      "grain": 10
     },
     {
       "date": "2026-12-27",
-      "humans": 2000,
-      "suspicious": 0,
-      "bots": 1000,
-      "feeds": 7070
+      "humans": 180,
+      "suspicious": 100,
+      "bots": 640,
+      "feeds": 7070,
+      "grain": 10
     },
     {
       "date": "2026-12-28",
-      "humans": 0,
-      "suspicious": 0,
-      "bots": 0,
-      "feeds": 6390
+      "humans": 110,
+      "suspicious": 90,
+      "bots": 390,
+      "feeds": 6390,
+      "grain": 10
     },
     {
       "date": "2026-12-29",
-      "humans": 1000,
-      "suspicious": 2000,
-      "bots": 2000,
-      "feeds": 6750
+      "humans": 300,
+      "suspicious": 140,
+      "bots": 610,
+      "feeds": 6750,
+      "grain": 10
     }
   ],
   "writing": [

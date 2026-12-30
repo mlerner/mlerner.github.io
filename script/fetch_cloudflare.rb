@@ -215,7 +215,18 @@ data['kinds'].each do |g|
   fresh[dims['date']][kind] += g['count']
 end
 data['feeds'].each { |g| fresh[g['dimensions']['date']]['feeds'] += g['count'] }
-kinds.merge!(fresh)
+
+# Cloudflare samples these logs, and how coarsely varies from one request to
+# the next: counts can come back rounded to tens one time and to thousands the
+# next. The rounding shows up as a common factor of the counts ("grain"), so a
+# day is only replaced by a reading at least as fine as the one already saved.
+grain = data['kinds'].map { |g| g['count'] }.reduce(0) { |a, b| a.gcd(b) }
+fresh.each_value { |day| day['grain'] = grain }
+fresh.each do |date, day|
+  saved = kinds[date]
+  kinds[date] = day if saved.nil? || (grain.positive? && grain <= saved.fetch('grain', grain))
+end
+warn "Kept saved visitor counts: this reading is rounded to #{grain}" if kinds.values.last['grain'] != grain
 
 # --- Most read: last month, and a running total that outlives retention. ---
 recent = Hash.new(0)
