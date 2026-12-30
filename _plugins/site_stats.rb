@@ -12,7 +12,6 @@ module Jekyll
     WEEKDAYS = %w[Mon Tue Wed Thu Fri Sat Sun].freeze
 
     def generate(site)
-      decorate_traffic(site)
       posts = site.posts.docs
                   .reject { |p| p.data['draft'] || p.data['paid'] }
                   .sort_by(&:date)
@@ -47,22 +46,6 @@ module Jekyll
     end
 
     private
-
-    # Prepares the Cloudflare snapshot (see script/fetch_cloudflare.rb) for
-    # display: bar widths, month labels and post titles for the top pages.
-    def decorate_traffic(site)
-      traffic = site.data['cloudflare']
-      return unless traffic
-
-      months = traffic['months'] || []
-      months.each { |m| m['label'] = Date.strptime(m['month'], '%Y-%m').strftime('%b %Y') }
-      add_percentages(months, 'page_views')
-      add_percentages(traffic['countries'] || [], 'requests')
-
-      pages = traffic.dig('top_pages', 'pages') || []
-      titles = site.posts.docs.to_h { |p| [p.url, p.data['title']] }
-      pages.each { |p| p['title'] = titles[p['path']] || p['path'].sub(%r{\A/\d{4}/\d{2}/\d{2}/}, '').sub(/\.html\z/, '').tr('-', ' ') }
-    end
 
     def describe(post)
       raw = post.content.to_s

@@ -6,9 +6,10 @@
 #
 # The token needs Zone > Zone > Read and Zone > Analytics > Read.
 #
-# Cloudflare only keeps about a year of daily data, so months already in the
-# snapshot are kept and only the months Cloudflare still has are refreshed.
-# Running this every so often accumulates a longer history.
+# Cloudflare keeps about a year of daily totals and about a month of detailed
+# data. Days already in the snapshot are kept and the "all time" page counts
+# only ever grow, so running this regularly (at least monthly, ideally daily)
+# builds up a longer history than Cloudflare itself has.
 
 require 'date'
 require 'json'
@@ -20,9 +21,34 @@ OUTPUT = File.expand_path('../_data/cloudflare.json', __dir__)
 API = 'https://api.cloudflare.com/client/v4'.freeze
 TOKEN = ENV['CLOUDFLARE_API_TOKEN'] or abort('Set CLOUDFLARE_API_TOKEN')
 
-# Cloudflare limits: daily rollups go back ~52 weeks, per-path data ~4 weeks.
-DAILY_WINDOW_DAYS = 364
-PAGES_WINDOW_DAYS = 28
+YEAR_DAYS = 364   # how far back daily totals go
+DETAIL_DAYS = 30  # how far back detailed (per page, per user agent) data goes
+
+FEED_PATHS = %w[/feed.xml /atom.xml /feed].freeze
+POST_PATH = %r{\A/\d{4}/\d{2}/\d{2}/.+\.html\z}.freeze
+# What Cloudflare calls the user agent families of ordinary browsers.
+BROWSERS = %w[Chrome ChromeMobile ChromeMobileWebview Firefox FirefoxMobile Safari MobileSafari
+              MobileSafariWebview Edge Opera OperaMobile SamsungInternet].freeze
+
+FEED_READER = /rss|feed|reader|newsblur|inoreader|miniflux|netnewswire|reeder|subscribers|bazqux|
+               nextcloud-news|ifttt|kingfisher|newsboat|liferea|akregator|unread|readwise|omnivore/xi.freeze
+AI_ASSISTANT = /([A-Za-z]+)-User\b/.freeze
+AI_NAMES = { 'ChatGPT' => 'ChatGPT', 'Claude' => 'Claude', 'Perplexity' => 'Perplexity',
+             'MistralAI' => 'Mistral', 'Gemini' => 'Gemini' }.freeze
+AI_CRAWLER = /gptbot|claudebot|anthropic|ccbot|bytespider|meta-external|meta-webindexer|amazonbot|
+              perplexitybot|oai-searchbot|google-extended|applebot-extended|cohere|diffbot/xi.freeze
+SCRIPT = /\A(curl|wget|python|go-http-client|java|node|axios|okhttp|ruby|libwww|aiohttp|httpx|
+             scrapy|got|undici|php|guzzle|reqwest|headlesschrome)/xi.freeze
+
+REFERRERS = {
+  /(\A|\.)google\./ => 'Google', /news\.ycombinator\.com|hckrnews/ => 'Hacker News',
+  /(\A|\.)bing\.com/ => 'Bing', /duckduckgo/ => 'DuckDuckGo', /kagi\.com/ => 'Kagi',
+  /(\A|\.)(twitter|x)\.com|\At\.co\z/ => 'Twitter', /reddit\.com/ => 'Reddit',
+  /linkedin\.com|lnkd\.in/ => 'LinkedIn', /github\.com/ => 'GitHub', /lobste\.rs/ => 'Lobsters',
+  /chatgpt\.com|openai\.com/ => 'ChatGPT', /perplexity\.ai/ => 'Perplexity', /claude\.ai/ => 'Claude',
+  /gemini\.google/ => 'Gemini', /brave\.com/ => 'Brave', /yandex\./ => 'Yandex', /baidu\.com/ => 'Baidu',
+  /bsky\.app/ => 'Bluesky', /facebook\.com/ => 'Facebook', /substack\.com/ => 'Substack'
+}.freeze
 
 COUNTRIES = {
   'US' => 'United States', 'DE' => 'Germany', 'CN' => 'China', 'FR' => 'France',
@@ -34,7 +60,25 @@ COUNTRIES = {
   'IL' => 'Israel', 'VN' => 'Vietnam', 'ID' => 'Indonesia', 'TR' => 'Turkey',
   'UA' => 'Ukraine', 'MX' => 'Mexico', 'AT' => 'Austria', 'DK' => 'Denmark',
   'NO' => 'Norway', 'CZ' => 'Czechia', 'PT' => 'Portugal', 'RO' => 'Romania',
-  'AR' => 'Argentina', 'ZA' => 'South Africa', 'LT' => 'Lithuania', 'BG' => 'Bulgaria'
+  'AR' => 'Argentina', 'ZA' => 'South Africa', 'LT' => 'Lithuania', 'BG' => 'Bulgaria',
+  'NZ' => 'New Zealand', 'GR' => 'Greece', 'HU' => 'Hungary', 'TH' => 'Thailand',
+  'MY' => 'Malaysia', 'PH' => 'Philippines', 'PK' => 'Pakistan', 'BD' => 'Bangladesh',
+  'EC' => 'Ecuador', 'VE' => 'Venezuela', 'PE' => 'Peru', 'SA' => 'Saudi Arabia', 'AE' => 'United Arab Emirates',
+  'EG' => 'Egypt', 'NG' => 'Nigeria', 'CO' => 'Colombia', 'CL' => 'Chile', 'IR' => 'Iran'
+}.freeze
+
+CACHE_NAMES = {
+  'hit' => 'Hit', 'miss' => 'Miss', 'revalidated' => 'Hit, after a recheck', 'expired' => 'Expired',
+  'dynamic' => 'Not cached', 'none' => 'Not cacheable', 'stale' => 'Stale', 'bypass' => 'Bypassed',
+  'updating' => 'Updating'
+}.freeze
+
+FILE_TYPES = {
+  'html' => 'Pages', 'xml' => 'Feeds', 'rss' => 'Feeds', 'atom' => 'Feeds', 'pdf' => 'PDFs',
+  'png' => 'Images', 'jpeg' => 'Images', 'jpg' => 'Images', 'gif' => 'Images', 'webp' => 'Images',
+  'svg' => 'Images', 'ico' => 'Images', 'avif' => 'Images',
+  'css' => 'CSS and JavaScript', 'js' => 'CSS and JavaScript',
+  'woff' => 'Fonts', 'woff2' => 'Fonts', 'ttf' => 'Fonts', 'eot' => 'Fonts', 'otf' => 'Fonts'
 }.freeze
 
 def request(req)
@@ -43,9 +87,8 @@ def request(req)
   proxy = uri.find_proxy # honours HTTPS_PROXY, which Net::HTTP alone does not
   http = Net::HTTP.new(uri.host, uri.port, proxy&.host, proxy&.port, proxy&.user, proxy&.password)
   http.use_ssl = true
-  http.read_timeout = 60
-  res = http.request(req)
-  body = JSON.parse(res.body)
+  http.read_timeout = 90
+  body = JSON.parse(http.request(req).body)
   errors = body['errors']
   abort("Cloudflare API error: #{errors.to_json}") if errors && !errors.empty?
   body
@@ -58,102 +101,252 @@ def zone_id
   zone['id']
 end
 
-def graphql(query, variables)
+def graphql(zone, fields)
   req = Net::HTTP::Post.new(URI("#{API}/graphql"))
   req['Content-Type'] = 'application/json'
-  req.body = { query: query, variables: variables }.to_json
+  query = "query($zone: String!) { viewer { zones(filter: {zoneTag: $zone}) { #{fields} } } }"
+  req.body = { query: query, variables: { zone: zone } }.to_json
   request(req)['data']['viewer']['zones'].first
 end
 
+def list(values)
+  "[#{values.map(&:to_json).join(', ')}]"
+end
+
+def share(part, whole)
+  whole.zero? ? 0 : (part * 100.0 / whole).round(1)
+end
+
+# A short, readable name for a non-browser user agent.
+def agent_name(user_agent)
+  return 'No user agent' if user_agent.strip.empty?
+  compatible = user_agent[/compatible;\s*([^;\/()]+?)\s*[\/;)]/, 1]
+  return compatible if compatible && !compatible.start_with?('MSIE')
+  return 'Incomplete browser user agent' if user_agent.start_with?('Mozilla/')
+
+  user_agent[/\A[^\/\s(]+/] || user_agent[0, 30]
+end
+
+def agent_kind(user_agent)
+  case user_agent
+  when AI_ASSISTANT then 'AI assistant'
+  when AI_CRAWLER then 'AI crawler'
+  when SCRIPT then 'script'
+  end
+end
+
 today = Date.today
-yesterday = today - 1
-window_start = today - DAILY_WINDOW_DAYS
+last_day = today - 1
+year_start = today - YEAR_DAYS
+detail_start = today - DETAIL_DAYS
 zone = zone_id
 
-# One aliased query per calendar month, so that unique visitors are counted
-# across the month rather than summed from daily figures.
-months = []
-cursor = Date.new(window_start.year, window_start.month, 1)
-cursor = cursor.next_month if cursor < window_start # skip a partly expired month
-while cursor <= yesterday
-  months << [cursor, [cursor.next_month - 1, yesterday].min]
-  cursor = cursor.next_month
-end
+range = %(date_geq: "#{detail_start}", date_leq: "#{last_day}")
+page_view = 'edgeResponseContentTypeName: "html", edgeResponseStatus: 200'
+# A page view that looks like a person's: a current browser over HTTP/2 or 3.
+human = %(#{page_view}, requestSource: "eyeball", userAgentBrowser_in: #{list(BROWSERS)}, ) +
+        'clientRequestHTTPProtocol_in: ["HTTP/2", "HTTP/3"]'
 
-month_fields = months.each_with_index.map do |(from, to), i|
-  %(m#{i}: httpRequests1dGroups(limit: 1, filter: {date_geq: "#{from}", date_leq: "#{to}"}) ) +
-    '{ sum { requests pageViews bytes } uniq { uniques } }'
-end
-
-data = graphql(<<~GRAPHQL, { zone: zone, start: window_start.to_s, end: yesterday.to_s, pagesStart: (today - PAGES_WINDOW_DAYS).to_s })
-  query($zone: String!, $start: Date!, $end: Date!, $pagesStart: Date!) {
-    viewer {
-      zones(filter: {zoneTag: $zone}) {
-        #{month_fields.join("\n      ")}
-        year: httpRequests1dGroups(limit: 1, filter: {date_geq: $start, date_leq: $end}) {
-          sum { requests pageViews bytes cachedRequests countryMap { clientCountryName requests } }
-        }
-        pages: httpRequestsAdaptiveGroups(
-          limit: 40,
-          filter: {date_geq: $pagesStart, date_leq: $end, requestSource: "eyeball",
-                   edgeResponseContentTypeName: "html", edgeResponseStatus: 200},
-          orderBy: [count_DESC]
-        ) { count dimensions { clientRequestPath } }
-      }
-    }
+data = graphql(zone, <<~GRAPHQL)
+  daily: httpRequests1dGroups(limit: 400, filter: {date_geq: "#{year_start}", date_leq: "#{last_day}"}, orderBy: [date_ASC]) {
+    dimensions { date } sum { requests pageViews bytes cachedRequests } uniq { uniques }
+  }
+  kinds: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{range}, #{page_view}}) {
+    count dimensions { date userAgentBrowser clientRequestHTTPProtocol }
+  }
+  feeds: httpRequestsAdaptiveGroups(limit: 100, filter: {#{range}, clientRequestPath_in: #{list(FEED_PATHS)}}) {
+    count dimensions { date }
+  }
+  pages: httpRequestsAdaptiveGroups(limit: 10000, filter: {#{range}, #{human}}, orderBy: [count_DESC]) {
+    count dimensions { date clientRequestPath }
+  }
+  referrers: httpRequestsAdaptiveGroups(limit: 200, filter: {#{range}, #{human}, clientRefererHost_neq: ""}, orderBy: [count_DESC]) {
+    count dimensions { clientRefererHost }
+  }
+  countries: httpRequestsAdaptiveGroups(limit: 250, filter: {#{range}, #{human}}, orderBy: [count_DESC]) {
+    count dimensions { clientCountryName }
+  }
+  ai: httpRequestsAdaptiveGroups(limit: 2000, filter: {#{range}, userAgent_like: "%-User%"}, orderBy: [count_DESC]) {
+    count dimensions { clientRequestPath userAgent }
+  }
+  agents: httpRequestsAdaptiveGroups(limit: 5000, filter: {#{range}, clientRequestPath_notin: #{list(FEED_PATHS)}}, orderBy: [count_DESC]) {
+    count dimensions { userAgent userAgentBrowser }
+  }
+  feedReaders: httpRequestsAdaptiveGroups(limit: 2000, filter: {date: "#{last_day}", clientRequestPath_in: #{list(FEED_PATHS)}}, orderBy: [count_DESC]) {
+    count dimensions { userAgent }
+  }
+  cache: httpRequestsAdaptiveGroups(limit: 50, filter: {#{range}}, orderBy: [count_DESC]) {
+    count dimensions { cacheStatus }
+  }
+  types: httpRequestsAdaptiveGroups(limit: 200, filter: {#{range}}) {
+    count sum { edgeResponseBytes } dimensions { edgeResponseContentTypeName }
+  }
+  speed: httpRequestsAdaptiveGroups(limit: 1, filter: {#{range}}) {
+    count quantiles { edgeTimeToFirstByteMsP50 edgeTimeToFirstByteMsP95 }
   }
 GRAPHQL
 
-fresh_months = months.each_with_index.map do |(from, to), i|
-  group = data["m#{i}"].first
-  next unless group
-  {
-    'month' => from.strftime('%Y-%m'),
-    'complete' => to == from.next_month - 1,
-    'page_views' => group['sum']['pageViews'],
-    'requests' => group['sum']['requests'],
-    'bytes' => group['sum']['bytes'],
-    'visitors' => group['uniq']['uniques']
-  }
-end.compact
-
 previous = File.exist?(OUTPUT) ? JSON.parse(File.read(OUTPUT)) : {}
-merged = (previous['months'] || []).to_h { |m| [m['month'], m] }
-fresh_months.each { |m| merged[m['month']] = m }
 
-year = data['year'].first['sum']
-country_total = year['countryMap'].sum { |c| c['requests'] }
-countries = year['countryMap'].sort_by { |c| -c['requests'] }.first(10).map do |c|
-  code = c['clientCountryName']
-  {
-    'code' => code,
-    'name' => COUNTRIES.fetch(code, code),
-    'requests' => c['requests'],
-    'share' => (c['requests'] * 100.0 / country_total).round(1)
+# --- Daily totals for every kind of visitor, kept beyond Cloudflare's year. ---
+daily = (previous['daily'] || []).to_h { |d| [d['date'], d] }
+data['daily'].each do |g|
+  daily[g['dimensions']['date']] = {
+    'date' => g['dimensions']['date'],
+    'page_views' => g['sum']['pageViews'],
+    'requests' => g['sum']['requests'],
+    'visitors' => g['uniq']['uniques'],
+    'megabytes' => (g['sum']['bytes'] / 1e6).round,
+    'cached' => g['sum']['cachedRequests']
   }
 end
 
-# Posts only: the home page, feeds and other pages are left out.
-pages = data['pages']
-        .map { |p| { 'path' => p['dimensions']['clientRequestPath'], 'views' => p['count'] } }
-        .select { |p| p['path'] =~ %r{\A/\d{4}/\d{2}/\d{2}/.+\.html\z} }
-        .first(10)
+# --- Page views a day by kind of visitor. ---
+kinds = (previous['kinds'] || []).to_h { |d| [d['date'], d] }
+fresh = Hash.new { |h, date| h[date] = { 'date' => date, 'humans' => 0, 'suspicious' => 0, 'bots' => 0, 'feeds' => 0 } }
+(detail_start..last_day).each { |d| fresh[d.to_s] }
+data['kinds'].each do |g|
+  dims = g['dimensions']
+  kind = if !BROWSERS.include?(dims['userAgentBrowser']) then 'bots'
+         elsif %w[HTTP/2 HTTP/3].include?(dims['clientRequestHTTPProtocol']) then 'humans'
+         else 'suspicious'
+         end
+  fresh[dims['date']][kind] += g['count']
+end
+data['feeds'].each { |g| fresh[g['dimensions']['date']]['feeds'] += g['count'] }
+kinds.merge!(fresh)
+
+# --- Most read: last month, and a running total that outlives retention. ---
+recent = Hash.new(0)
+by_day = Hash.new { |h, date| h[date] = Hash.new(0) }
+data['pages'].each do |g|
+  path = g['dimensions']['clientRequestPath']
+  recent[path] += g['count']
+  by_day[g['dimensions']['date']][path] += g['count']
+end
+
+all_time = previous['all_time'] || { 'since' => detail_start.to_s, 'through' => (detail_start - 1).to_s, 'paths' => {} }
+by_day.keys.sort.each do |date|
+  next unless date > all_time['through']
+
+  by_day[date].each do |path, views|
+    all_time['paths'][path] = all_time['paths'].fetch(path, 0) + views if path =~ POST_PATH
+  end
+end
+all_time['through'] = last_day.to_s
+
+ranked = recent.sort_by { |path, views| [-views, path] }
+writing = ranked.select { |path, _| path =~ POST_PATH }.first(15).map { |path, views| { 'path' => path, 'views' => views } }
+other_pages = ranked.reject { |path, _| path =~ POST_PATH || path =~ /\.(php|aspx?|env|git)|wp-|\/\./ }
+                    .first(10).map { |path, views| { 'path' => path, 'views' => views } }
+
+# --- Referrers. ---
+referrers = Hash.new(0)
+data['referrers'].each do |g|
+  host = g['dimensions']['clientRefererHost'].sub(/:\d+\z/, '').sub(/\Awww\./, '')
+  next if host.empty? || host.end_with?(ZONE_NAME)
+
+  name = REFERRERS.find { |pattern, _| host =~ pattern }&.last || host
+  referrers[name] += g['count']
+end
+referrers = referrers.sort_by { |name, views| [-views, name] }.first(15).map { |name, views| { 'name' => name, 'views' => views } }
+
+# --- Countries. ---
+human_views = data['countries'].sum { |g| g['count'] }
+countries = data['countries'].first(15).map do |g|
+  code = g['dimensions']['clientCountryName']
+  { 'name' => COUNTRIES.fetch(code, code), 'views' => g['count'], 'share' => share(g['count'], human_views) }
+end
+
+# --- AI assistants fetching pages to answer someone. ---
+ai_pages = Hash.new(0)
+ai_agents = Hash.new(0)
+data['ai'].each do |g|
+  agent = g['dimensions']['userAgent'][AI_ASSISTANT, 1]
+  next unless agent
+
+  ai_pages[g['dimensions']['clientRequestPath']] += g['count']
+  ai_agents[AI_NAMES.fetch(agent, agent)] += g['count']
+end
+ai = {
+  'pages' => ai_pages.sort_by { |path, n| [-n, path] }.first(15).map { |path, n| { 'path' => path, 'fetches' => n } },
+  'assistants' => ai_agents.sort_by { |name, n| [-n, name] }.map { |name, n| { 'name' => name, 'fetches' => n } }
+}
+
+# --- Bots: everything that does not claim to be a browser or a feed reader.
+# Requests for the feed itself are left out, so feed readers mostly are too. ---
+bots = Hash.new { |h, name| h[name] = { 'name' => name, 'kind' => nil, 'requests' => 0 } }
+data['agents'].each do |g|
+  user_agent = g['dimensions']['userAgent']
+  next if BROWSERS.include?(g['dimensions']['userAgentBrowser']) || user_agent =~ FEED_READER
+
+  name = agent_name(user_agent)
+  bot = bots[name]
+  bot['kind'] ||= agent_kind(user_agent) unless name == 'Incomplete browser user agent'
+  bot['requests'] += g['count']
+end
+bot_requests = bots.values.sum { |b| b['requests'] }
+bots = bots.values.sort_by { |b| [-b['requests'], b['name']] }.first(15)
+bots.each { |b| b['share'] = share(b['requests'], bot_requests) }
+
+# --- Feed subscribers on the last full day. ---
+aggregators = {}
+other_readers = 0
+data['feedReaders'].each do |g|
+  user_agent = g['dimensions']['userAgent']
+  if user_agent =~ /(\d+)\s+subscribers?/i
+    count = Regexp.last_match(1).to_i
+    # An aggregator can fetch several times a day; keep its largest report.
+    key = user_agent.sub(/\d+\s+subscribers?/i, '').strip
+    aggregators[key] = [aggregators.fetch(key, 0), count].max
+  else
+    other_readers += 1
+  end
+end
+feed_subscribers = {
+  'date' => last_day.to_s,
+  'aggregators' => aggregators.values.sum,
+  'others' => other_readers,
+  'total' => aggregators.values.sum + other_readers
+}
+
+# --- Delivery. ---
+total_requests = data['cache'].sum { |g| g['count'] }
+cache = data['cache'].first(6).map do |g|
+  status = g['dimensions']['cacheStatus']
+  { 'name' => CACHE_NAMES.fetch(status, status.capitalize), 'requests' => g['count'], 'share' => share(g['count'], total_requests) }
+end
+
+bytes_by_type = Hash.new(0)
+data['types'].each { |g| bytes_by_type[FILE_TYPES.fetch(g['dimensions']['edgeResponseContentTypeName'], 'Other')] += g['sum']['edgeResponseBytes'] }
+total_bytes = bytes_by_type.values.sum
+file_types = bytes_by_type.sort_by { |_, bytes| -bytes }.map do |name, bytes|
+  { 'name' => name, 'megabytes' => (bytes / 1e6).round, 'share' => share(bytes, total_bytes) }
+end
+
+speed = data['speed'].first
 
 snapshot = {
   'zone' => ZONE_NAME,
   'updated' => today.to_s,
-  'year' => {
-    'from' => window_start.to_s,
-    'to' => yesterday.to_s,
-    'page_views' => year['pageViews'],
-    'requests' => year['requests'],
-    'gigabytes' => (year['bytes'] / 1e9).round(1),
-    'cached_percent' => (year['cachedRequests'] * 100.0 / year['requests']).round
-  },
-  'months' => merged.values.sort_by { |m| m['month'] },
+  'detail' => { 'days' => DETAIL_DAYS, 'from' => detail_start.to_s, 'to' => last_day.to_s },
+  'daily' => daily.values.sort_by { |d| d['date'] },
+  'kinds' => kinds.values.sort_by { |d| d['date'] },
+  'writing' => writing,
+  'all_time' => all_time,
+  'pages' => other_pages,
+  'referrers' => referrers,
   'countries' => countries,
-  'top_pages' => { 'days' => PAGES_WINDOW_DAYS, 'pages' => pages }
+  'ai' => ai,
+  'bots' => bots,
+  'feed_subscribers' => feed_subscribers,
+  'delivery' => {
+    'cache' => cache,
+    'file_types' => file_types,
+    'ttfb_p50' => speed && speed['quantiles']['edgeTimeToFirstByteMsP50'].round,
+    'ttfb_p95' => speed && speed['quantiles']['edgeTimeToFirstByteMsP95'].round
+  }
 }
 
 File.write(OUTPUT, JSON.pretty_generate(snapshot) + "\n")
-puts "Wrote #{OUTPUT}: #{snapshot['months'].size} months, #{pages.size} top pages"
+puts "Wrote #{OUTPUT}: #{snapshot['daily'].size} days of totals, #{snapshot['kinds'].size} days by kind of visitor"
