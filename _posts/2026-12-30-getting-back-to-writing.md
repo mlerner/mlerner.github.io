@@ -8,13 +8,13 @@ You may not have noticed that I stopped writing for a while. Part of that was li
 
 After mulling it over, I've landed on trying to get back to it. Writing is still how I learn, and numerous people have reached out since I last published to thank me after finding blogs valuable - thank you to everyone who did that.
 
-I want to keep spreading that knowledge. Even on a longer horizon where AI can do more, I'd still write because learning remains my north star - at the end of the day, I find reading and writing about academic computer science to be fun!
+I want to keep spreading that knowledge. Even on a longer horizon where AI can do more, I'd still write - at the end of the day, I find reading and writing about academic computer science to be fun!
 
 It's also an incredibly exciting time for systems and computer science. AI is pushing the field in new directions. Squeezing performance out of systems matters even more now, and AI is invigorating whole fields of research.
 
 Designing capabilities that agents can use is also impactful. [YoloFS](https://yolofs.github.io/) (SOSP 2026) is a good example: it starts from the fact that coding agents regularly corrupt, lose and leak files, and builds a filesystem that stages changes, snapshots them and asks before sensitive accesses.
 
-That brings me to how I plan to use AI to learn and share with others - I don't want to publish slop. My primary goal is producing content that allows me to learn, and for others to learn alongside me. The ideas and the notes are mine.
+That brings me to how I plan to use AI to learn and share with others - I don't want to publish slop. The ideas and the notes are mine.
 
 Here is what I intend to use AI for: finding papers from new conferences, turning my notes into a first draft, acting as an editor that rephrases what was unclear, proofreading, checking that I haven't skipped over technical details, making sure links point to the right place, and formatting. My friends often did the editing for me, but they're busy.
 
