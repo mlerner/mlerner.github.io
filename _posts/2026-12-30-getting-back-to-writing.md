@@ -18,4 +18,4 @@ Here is what I intend to use AI for: finding papers from new conferences, turnin
 
 Top of mind for me are the guidelines in [There are no lossless transformations of natural language text](https://sophiebits.com/2026/06/25/there-are-no-lossless-transformations-of-natural-language-text) published by Sophie Alpert. Her first principle is the one I'll hold myself to: I review every sentence before it goes out, and I stand behind each one.
 
-As for what's next, I'm going to aim to publish more often. I also want to explore different ways of making content: shorter posts paired with software that lets you go deeper on a paper on your own, conference roundups, and videos of the papers. Watch this space 🙂
+As for what's next, I'm going to aim to publish more often. I also want to explore different formats: shorter posts paired with software that lets you go deeper on a paper on your own, conference roundups, and videos of the papers. Watch this space 🙂
