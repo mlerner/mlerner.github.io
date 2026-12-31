@@ -6,7 +6,7 @@ categories:
 
 You may not have noticed that I stopped writing for a while. Part of that was life: we had a kid, which is great, I would recommend. Admittedly, I also became disenchanted with the process I was running - AI has only been getting better at writing, leading me to introspect on the point of what I was doing and how I could continue to deliver something that was useful to others.
 
-After mulling it over, I've landed on trying to get back to it. Writing is still how I learn, and numerous people have reached out since I last published to thank me after finding blogs valuable - thank you to everyone who did that.
+After mulling it over, I've landed on trying to get back to it. Writing is still how I learn, and numerous people have reached out since I last published to thank me after finding these posts valuable - thank you to everyone who did that.
 
 I want to keep spreading that knowledge. Even on a longer horizon where AI can do more, I'd still write - at the end of the day, I find reading and writing about academic computer science to be fun!
 
