@@ -4,7 +4,7 @@ title: "Getting back to writing"
 categories:
 ---
 
-You may not have noticed that I stopped writing for a while. Part of that was life: we had a kid, which is great, I would recommend. Admittedly, I also became disenchanted with the process I was running - AI has only been getting better at writing, leading me to introspect on the point of what I was doing and how I could continue to deliver something that was useful to others.
+You may not have noticed that I stopped writing for a while. Part of that was life: we had a kid, which is great, I would recommend. Admittedly, I also became disenchanted with the process I was running - AI has only been getting better at writing, leading me to question the point of writing for a broader audience and how I could continue to deliver something that was useful to others.
 
 After mulling it over, I've landed on trying to get back to it. Writing is still how I learn, and numerous people have reached out since I last published to thank me after finding these posts valuable - thank you to everyone who did that.
 
