@@ -10,7 +10,7 @@ After mulling it over, I've landed on trying to get back to it. Writing is still
 
 I want to keep spreading that knowledge. Even on a longer horizon where AI can do more, I'd still write - at the end of the day, I find reading and writing about academic computer science to be fun!
 
-It's also an incredibly exciting time for systems and computer science. AI is pushing the field in new directions. Designing capabilities that agents can use is impactful. [YoloFS](https://yolofs.github.io/) (SOSP 2026) is a good example: it starts from the fact that coding agents regularly corrupt, lose and leak files, and builds a filesystem that stages changes, snapshots them and asks before sensitive accesses.
+It's also an incredibly exciting time for systems and computer science. AI is pushing the field in new directions. One of those directions is designing capabilities that agents can use. [YoloFS](https://yolofs.github.io/) (SOSP 2026) is a good example: it starts from the fact that coding agents regularly corrupt, lose and leak files, and builds a filesystem that stages changes, snapshots them and asks before sensitive accesses.
 
 I don't want to publish slop. The ideas and the notes are mine.
 
